@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지구를 지켜라 [재활용] - 교사용</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- 1. 첫 화면 -->
+<section class="screen" id="title">
+  <div class="corner tl credit">만든이: 과학교육과 jxxngus@gmail.com</div>
+  <div class="corner tr"><span class="mode-badge hidden" id="modeBadge">로컬 체험 모드 (Firebase 미설정)</span></div>
+  <div class="title-wrap">
+    <div>
+      <div class="title-earth" id="titleEarth"></div>
+      <h1 class="title-main">지구를 지켜라</h1>
+      <div class="title-sub">[재활용]</div><br>
+      <button class="btn big" id="btnStart">게임 스타트 ▶</button>
+    </div>
+  </div>
+  <div class="corner bl room-box">우리 반 방 코드 <b class="room-code">-----</b> <button class="btn ghost small" id="btnNewCode">새 코드</button></div>
+  <div class="corner br teacher-tag">교사용 화면</div>
+</section>
+
+<!-- 2. 바다 쓰레기 이야기 -->
+<section class="screen" id="story">
+  <div id="oceanHost"></div>
+  <div class="story-bottom">
+    <span class="kid hidden" id="kid">🧒</span>
+    <div class="bubble" id="storyBubble"></div>
+  </div>
+  <div class="corner br"><button class="btn" id="btnStoryNext">다음 ▶</button></div>
+</section>
+
+<!-- 3. 아픈 지구 -->
+<section class="screen" id="sick">
+  <div class="sick-layout">
+    <div id="sickThermo"></div>
+    <div class="sick-center">
+      <div id="sickEarth"></div>
+      <div class="bubble">쓰레기 때문에 너무 뜨거워, 나를 구해줘</div>
+    </div>
+  </div>
+  <div class="corner br"><button class="btn orange" id="btnGoSave">지구를 구하러 떠나자! 🚀</button></div>
+</section>
+
+<!-- 4. 게임 규칙 -->
+<section class="screen" id="rules">
+  <div class="rules-card">
+    <h2>🎮 게임 규칙</h2>
+    <ul class="rule-list">
+      <li class="full"><span class="ico">🗑️</span><span>매 문제마다 쓰레기가 나와요. <b>올바른 분리배출 방법</b>을 골라요! (총 14문제, 시작 온도 20℃)</span></li>
+      <li><span class="ico">⭕</span><span>정답이면 지구 온도 <b class="down">1℃ 내려가요</b></span></li>
+      <li><span class="ico">❌</span><span>틀리면 지구 온도 <b class="up">2℃ 올라가요</b></span></li>
+      <li><span class="ico">💥</span><span><b class="up">25℃ 이상</b>이 되면 지구가 터져요! 처음부터 다시 도전</span></li>
+      <li><span class="ico">🌏</span><span><b class="down">10℃ 이하</b>가 되면 그 즉시 지구를 구했어요!</span></li>
+      <li class="full"><span class="ico">🏁</span><span>14문제를 다 풀었을 때 <b class="down">15℃ 이하</b>면 "지구를 지켜냈어!", 15℃보다 높으면 "날 구하기 위해 더 노력해줘…"</span></li>
+    </ul>
+  </div>
+  <div class="corner br"><button class="btn" id="btnOpenGame">게임 시작 ▶</button></div>
+</section>
+
+<!-- 5. QR -->
+<section class="screen" id="qr">
+  <div class="qr-wrap">
+    <div class="qr-box"><div id="qrcode"></div><div class="qr-url" id="qrUrl"></div></div>
+    <div class="qr-side">
+      <h2>모두 참여해볼까요? 🙌</h2>
+      <p>휴대폰/태블릿 카메라로 QR코드를 찍고<br>이름을 입력하면 게임이 시작돼요!</p>
+      <div class="room-big">방 코드 <b class="room-code">-----</b></div>
+      <div class="count-pill">참여 <span id="joinCount">0</span>명</div>
+      <div class="chips" id="joinChips"></div>
+    </div>
+  </div>
+  <div class="corner br"><button class="btn" id="btnToMonitor">다음 페이지 ▶</button></div>
+</section>
+
+<!-- 6. 진행 중 -->
+<section class="screen" id="monitor">
+  <div class="monitor-layout">
+    <div class="monitor-wrap">
+      <div class="spin-earth"><div class="orbit"></div><div id="monitorEarth"></div></div>
+      <h2>현재 지구를 지키는 중<span class="dots"></span></h2>
+      <div class="loading-bar"><i></i></div>
+      <div class="stats">
+        <div class="stat">참여한 친구 <b id="statJoined">0</b></div>
+        <div class="stat">지구를 지킨 친구 <b id="statDone">0</b></div>
+      </div>
+    </div>
+
+    <!-- 타이머 (시간이 끝나도 게임은 마감되지 않아요) -->
+    <div class="timer-card" id="timer">
+      <div class="timer-ring">
+        <svg viewBox="0 0 220 220">
+          <circle class="tr-bg" cx="110" cy="110" r="96"/>
+          <circle class="tr-fg" id="timerArc" cx="110" cy="110" r="96"/>
+        </svg>
+        <div class="timer-time" id="timerTime"><span id="timerMin">00</span>:<span id="timerSec">00</span></div>
+      </div>
+      <div class="timer-adjust">
+        <div class="adj">
+          <button class="tbtn plus" data-t="60">＋</button>
+          <span>분</span>
+          <button class="tbtn minus" data-t="-60">－</button>
+        </div>
+        <div class="adj">
+          <button class="tbtn plus" data-t="15">＋</button>
+          <span>15초</span>
+          <button class="tbtn minus" data-t="-15">－</button>
+        </div>
+      </div>
+      <div class="timer-ctrl">
+        <button class="btn small" id="timerStart">▶ 시작</button>
+        <button class="btn ghost small" id="timerReset">↺ 초기화</button>
+      </div>
+    </div>
+  </div>
+  <div class="corner bl"><button class="btn ghost" id="btnShowQR">📱 QR 다시 보기</button></div>
+  <div class="corner br"><button class="btn red" id="btnClose">최종 결과 마감 🔒</button></div>
+</section>
+
+<!-- 6-2. 가장 많이 틀린 문제 -->
+<section class="screen" id="review">
+  <div class="review-wrap">
+    <h2>😵 가장 많이 틀린 문제</h2>
+    <p class="review-sub">지구를 지킨 친구들을 만나기 전에, 함께 다시 알아볼까요?</p>
+    <div class="review-cards" id="reviewCards"></div>
+  </div>
+  <div class="corner br"><button class="btn" id="btnToResults">다음 페이지 ▶</button></div>
+</section>
+
+<!-- 7. 결과 -->
+<section class="screen" id="results">
+  <canvas class="fw-canvas" id="fwCanvas"></canvas>
+  <div class="results-wrap">
+    <h2>🎉 지구를 지킨 친구들 🎉</h2>
+    <div class="winners" id="winners"></div>
+  </div>
+  <div class="corner br" style="z-index:30"><button class="btn" id="btnToThanks">다음 페이지로 ▶</button></div>
+</section>
+
+<!-- 8. 고마워 -->
+<section class="screen" id="thanks">
+  <div class="center-col">
+    <div id="thanksEarth"></div>
+    <div class="bubble pop">지구를 구해줘서 고마워! 💚</div>
+  </div>
+  <div class="corner br"><button class="btn" id="btnToEnding">엔딩 ▶</button></div>
+</section>
+
+<!-- 9. 엔딩 -->
+<section class="screen" id="ending">
+  <div class="center-col">
+    <div class="ending-icons">♻️🌏💚</div>
+    <div class="ending-text display">여러분, 이제 <em>실생활</em>에서도<br>지구를 구해볼까요?</div>
+  </div>
+</section>
+
+<!-- 모든 화면 공통: 뒤로가기(왼쪽 위), 전체 초기화(오른쪽 위) -->
+<button class="btn ghost small global-btn global-back hidden" id="btnBack">◀ 뒤로</button>
+<button class="btn red small global-btn global-reset hidden" id="btnReset">전체 초기화 ⟳</button>
+
+<!-- QR 다시 보기 창 -->
+<div class="qr-modal hidden" id="qrModal">
+  <div class="qr-modal-card">
+    <h2>모두 참여해볼까요? 🙌</h2>
+    <div id="qrcode2"></div>
+    <div class="room-big">방 코드 <b class="room-code">-----</b></div>
+    <div class="qr-url" id="qrUrl2"></div>
+    <button class="btn" id="btnHideQR">닫기 ✕</button>
+  </div>
+</div>
+
+<script type="module" src="js/teacher.js"></script>
+</body>
+</html>

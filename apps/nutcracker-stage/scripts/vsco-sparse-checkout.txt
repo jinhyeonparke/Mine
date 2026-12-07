@@ -1,0 +1,17 @@
+Strings/Violin Section/Pizz/*_v2_rr1.wav
+Strings/Violin Section/susVib/*_v1.wav
+Strings/Cello Section/pizzT/*_v2_RR1.wav
+Strings/Cello Section/susvib/*_v1_1.wav
+Brass/F Horn/sus/*_v2_1.wav
+Strings/Harp/*
+Percussion/BDrumNewhit_v3_rr1_Sum.wav
+Percussion/BDrumNewhit_v6_rr1_Sum.wav
+Percussion/Tamb1-Hit_v1_rr1_Sum.wav
+Percussion/Tamb1-Hit_v2_rr1_Sum.wav
+Percussion/Glock/*
+Brass/F Horn/sus/MOHorn_sus_D4_v1_1.wav
+Brass/F Horn/sus/MOHorn_sus_F4_v1_1.wav
+Percussion/Triangle3-Hit_v2_rr1_Sum.wav
+Percussion/Triangle6-Hit_v2_rr1_Sum.wav
+Percussion/Tamb1-Shake_v1_rr1_Sum.wav
+Percussion/Tamb1-Hit_v2_rr2_Sum.wav

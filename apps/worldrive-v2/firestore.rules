@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+   // 반(방)마다 자료가 따로 저장됩니다: rooms/<반 코드>/...
+   match /rooms/{room} {
+    // 수업 상태(얼리기, 마무리, 초기화 시각, 함께 다녀온 나라)
+    match /meta/state {
+      allow read: if true;
+      allow write: if request.resource.data.keys().hasOnly(['frozen', 'frozenAt', 'epoch', 'visited', 'phase'])
+                   && request.resource.data.get('visited', []).size() <= 40;
+    }
+    // 참여 학생
+    match /students/{id} {
+      allow read, delete: if true;
+      allow create: if request.resource.data.keys().hasOnly(['name', 'createdAt'])
+                    && request.resource.data.name is string && request.resource.data.name.size() <= 10;
+    }
+    // 여행 계획표
+    match /plans/{id} {
+      allow read, delete: if true;
+      allow create: if request.resource.data.keys().hasOnly(['sid', 'name', 'cid', 'photo', 'photos', 'title', 'courses', 'likes', 'createdAt'])
+                    && request.resource.data.photos is list
+                    && request.resource.data.photos.size() >= 1 && request.resource.data.photos.size() <= 6
+                    && request.resource.data.title is string && request.resource.data.title.size() <= 24
+                    && request.resource.data.name.size() <= 10
+                    && request.resource.data.courses.size() == 4
+                    && request.resource.data.courses[0].size() <= 30 && request.resource.data.courses[1].size() <= 30
+                    && request.resource.data.courses[2].size() <= 30 && request.resource.data.courses[3].size() <= 30
+                    && request.resource.data.likes.size() == 0;
+      // 좋아요만 바꿀 수 있어요
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+                    && request.resource.data.likes.size() <= 200;
+    }
+    // 댓글
+    match /comments/{id} {
+      allow read, delete: if true;
+      allow create: if request.resource.data.keys().hasOnly(['planId', 'sid', 'name', 'text', 'createdAt'])
+                    && request.resource.data.text is string && request.resource.data.text.size() <= 80
+                    && request.resource.data.name.size() <= 10;
+    }
+   }
+  }
+}

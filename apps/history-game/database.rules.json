@@ -1,0 +1,32 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": true,
+        ".write": true,
+        ".validate": "$room.matches(/^[0-9]{4}$/)",
+        "meta": {
+          "owner":     { ".validate": "newData.isString() && newData.val().length < 40" },
+          "createdAt": { ".validate": "newData.isNumber()" },
+          "$other":    { ".validate": false }
+        },
+        "gameState": {
+          "status":   { ".validate": "newData.isString() && newData.val().length < 20" },
+          "currentQ": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 20" },
+          "$other":   { ".validate": false }
+        },
+        "players": {
+          "$uid": {
+            "name":      { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 10" },
+            "score":     { ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 5000" },
+            "prevScore": { ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 5000" },
+            "answer":    { ".validate": "newData.isString() && newData.val().matches(/^[ABCD]$/)" },
+            "lastRes":   { ".validate": "newData.isString() && newData.val().matches(/^(correct|wrong|none)$/)" },
+            "$other":    { ".validate": false }
+          }
+        },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

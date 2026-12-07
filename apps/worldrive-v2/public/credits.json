@@ -1,0 +1,1436 @@
+{
+ "kr/gyeongbokgung": {
+  "file": "광화문 월대.jpg",
+  "author": "서울관광 아카이브",
+  "license": "KOGL Type 1",
+  "source": "https://commons.wikimedia.org/wiki/File:%EA%B4%91%ED%99%94%EB%AC%B8_%EC%9B%94%EB%8C%80.jpg"
+ },
+ "kr/seoul": {
+  "file": "Bukchon Hanok Village 01.jpg",
+  "author": "Bgag",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bukchon_Hanok_Village_01.jpg"
+ },
+ "kr/kimchi": {
+  "file": "Various kimchi.jpg",
+  "author": "국립국어원",
+  "license": "CC BY-SA 2.0 kr",
+  "source": "https://commons.wikimedia.org/wiki/File:Various_kimchi.jpg"
+ },
+ "kr/bibimbap": {
+  "file": "Dolsot-bibimbap.jpg",
+  "author": "Sous Chef",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dolsot-bibimbap.jpg"
+ },
+ "kr/gayageum": {
+  "file": "풍류가야금.jpg",
+  "author": "국립중앙박물관 e뮤지엄",
+  "license": "KOGL Type 1",
+  "source": "https://commons.wikimedia.org/wiki/File:%ED%92%8D%EB%A5%98%EA%B0%80%EC%95%BC%EA%B8%88.jpg"
+ },
+ "kr/buchaechum": {
+  "file": "Korean.Dance-Buchaechum-01.jpg",
+  "author": "originally by photoren",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Korean.Dance-Buchaechum-01.jpg"
+ },
+ "kr/talchum": {
+  "file": "Korean mask dance-Eunyul talchum-03.jpg",
+  "author": "by lismith28 at Flickr",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Korean_mask_dance-Eunyul_talchum-03.jpg"
+ },
+ "kr/hanbok": {
+  "file": "Hanbok Day 2016 29 (30467033136).jpg",
+  "author": "Republic of Korea from Seoul, Republic of Korea",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hanbok_Day_2016_29_(30467033136).jpg"
+ },
+ "kr/hangul": {
+  "file": "Hunminjeongum.jpg",
+  "author": "Sejong the Great of Joseon",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hunminjeongum.jpg"
+ },
+ "jp/himeji": {
+  "file": "Himeji castle in may 2015.jpg",
+  "author": "Nikos Kitsakis",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Himeji_castle_in_may_2015.jpg"
+ },
+ "jp/fushimi": {
+  "file": "Torii path with lantern at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg",
+  "author": "Basile Morin",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Torii_path_with_lantern_at_Fushimi_Inari_Taisha_Shrine,_Kyoto,_Japan.jpg"
+ },
+ "jp/fuji": {
+  "file": "View of Mount Fuji from Ōwakudani 20211202.jpg",
+  "author": "Suicasmo",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:View_of_Mount_Fuji_from_%C5%8Cwakudani_20211202.jpg"
+ },
+ "jp/sushi": {
+  "file": "Sushi platter.jpg",
+  "author": "chidorian from Japan",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sushi_platter.jpg"
+ },
+ "jp/ramen": {
+  "file": "Shoyu Ramen（Tokyo Ramen） - 01.jpg",
+  "author": "Quercus acuta",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen%EF%BC%88Tokyo_Ramen%EF%BC%89_-_01.jpg"
+ },
+ "jp/taiko": {
+  "file": "Miya Daiko drum - Taiko drums.jpg",
+  "author": "Taiko-Kaiser-Drums",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Miya_Daiko_drum_-_Taiko_drums.jpg"
+ },
+ "jp/kabuki": {
+  "file": "Kikugorō Onoe VI as Umeō-maru.jpg",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kikugor%C5%8D_Onoe_VI_as_Ume%C5%8D-maru.jpg"
+ },
+ "jp/kimono": {
+  "file": "Two young maiko in Seirai-in Temple 02.jpg",
+  "author": "Takaaki Kawai",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Two_young_maiko_in_Seirai-in_Temple_02.jpg"
+ },
+ "jp/sakura": {
+  "file": "Castle Himeji sakura02.jpg",
+  "author": "Wikimedia Commons",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Castle_Himeji_sakura02.jpg"
+ },
+ "cn/greatwall": {
+  "file": "The Great Wall of China at Jinshanling-edit.jpg",
+  "author": "Severin.stalder",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Great_Wall_of_China_at_Jinshanling-edit.jpg"
+ },
+ "cn/forbidden": {
+  "file": "The Forbidden City - View from Coal Hill.jpg",
+  "author": "Pixelflake",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Forbidden_City_-_View_from_Coal_Hill.jpg"
+ },
+ "cn/tiananmen": {
+  "file": "Temple of Heaven 20160323 01.jpg",
+  "author": "Shujianyang",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Temple_of_Heaven_20160323_01.jpg"
+ },
+ "cn/duck": {
+  "file": "Peking Duck, 2014 (02).jpg",
+  "author": "City Foodsters",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Peking_Duck,_2014_(02).jpg"
+ },
+ "cn/jiaozi": {
+  "file": "台灣南投草屯水餃Nantou, Taiwan Caotun dumplings.jpg",
+  "author": "Yeepunchmen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%E5%8F%B0%E7%81%A3%E5%8D%97%E6%8A%95%E8%8D%89%E5%B1%AF%E6%B0%B4%E9%A4%83Nantou,_Taiwan_Caotun_dumplings.jpg"
+ },
+ "cn/erhu": {
+  "file": "Erhu in the Mets.jpg",
+  "author": "Unknown authorUnknown author",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Erhu_in_the_Mets.jpg"
+ },
+ "cn/opera": {
+  "file": "IMGP0739 (19415725842).jpg",
+  "author": "陈文 from 上海",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:IMGP0739_(19415725842).jpg"
+ },
+ "cn/liondance": {
+  "file": "A lion dance competition in Dallas, Texas.jpg",
+  "author": "Bearictran",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_lion_dance_competition_in_Dallas,_Texas.jpg"
+ },
+ "cn/panda": {
+  "file": "Grosser Panda.JPG",
+  "author": "J. Patrick Fischer",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG"
+ },
+ "cn/newyear": {
+  "file": "Kung Hei Fat Choi! (6834861529).jpg",
+  "author": "Michael Elleray from England, United Kingdom",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kung_Hei_Fat_Choi!_(6834861529).jpg"
+ },
+ "vn/hue": {
+  "file": "Đại nội.jpg",
+  "author": "NguyenThanhBac123",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%A1i_n%E1%BB%99i.jpg"
+ },
+ "vn/goldenbridge": {
+  "file": "Golden Bridge at Ba Na Hills 20250718.jpg",
+  "author": "DvTor8303",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Golden_Bridge_at_Ba_Na_Hills_20250718.jpg"
+ },
+ "vn/halong": {
+  "file": "Ha Long Bay in 2019.jpg",
+  "author": "Taewangkorea",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ha_Long_Bay_in_2019.jpg"
+ },
+ "vn/pho": {
+  "file": "Bowl of Meatball pho.jpg",
+  "author": "SerraKnightz",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Meatball_pho.jpg"
+ },
+ "vn/banhmi": {
+  "file": "Bánh mì thịt nướng.png",
+  "author": "nsaum75¡שיחת!‎",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png"
+ },
+ "vn/danbau": {
+  "file": "Musicians from Hanoi.jpg",
+  "author": "Davidlohr Bueso",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Musicians_from_Hanoi.jpg"
+ },
+ "vn/puppet": {
+  "file": "Thang Long Water Puppet Theatre2.JPG",
+  "author": "Gryffindor",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Thang_Long_Water_Puppet_Theatre2.JPG"
+ },
+ "vn/aodai": {
+  "file": "Áo dài hoa phượng - Phát Trương - 51231007393 (cropped).jpg",
+  "author": "Phát Trương",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%C3%81o_d%C3%A0i_hoa_ph%C6%B0%E1%BB%A3ng_-_Ph%C3%A1t_Tr%C6%B0%C6%A1ng_-_51231007393_(cropped).jpg"
+ },
+ "vn/nonla": {
+  "file": "Paddy Field Farmer A.JPG",
+  "author": "ESCapade",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Paddy_Field_Farmer_A.JPG"
+ },
+ "ph/sanagustin": {
+  "file": "San Agustin Church, Intramuros, Manila City.jpg",
+  "author": "Johngaje92",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:San_Agustin_Church,_Intramuros,_Manila_City.jpg"
+ },
+ "ph/banaue": {
+  "file": "Banaue-terrace.JPG",
+  "author": "User: (WT-shared) Roundtheworld at wts wikivoyage",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Banaue-terrace.JPG"
+ },
+ "ph/chocolate": {
+  "file": "Chocolate Hills Bohol.JPG",
+  "author": "P199",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chocolate_Hills_Bohol.JPG"
+ },
+ "ph/adobo": {
+  "file": "Adobo DSCF4391.jpg",
+  "author": "Joy D. Ganaden",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Adobo_DSCF4391.jpg"
+ },
+ "ph/halohalo": {
+  "file": "Halo-Halo.jpg",
+  "author": "Herbertkikoy",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Halo-Halo.jpg"
+ },
+ "ph/kulintang": {
+  "file": "Mindanao Bangsamoro Islamic Musical Instruments.jpg",
+  "author": "Gary Todd",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mindanao_Bangsamoro_Islamic_Musical_Instruments.jpg"
+ },
+ "ph/tinikling": {
+  "file": "SAYAWIKA TINIKLING 1.gif",
+  "author": "DELIE M. CAMINS",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:SAYAWIKA_TINIKLING_1.gif"
+ },
+ "ph/jeepney": {
+  "file": "Jeepney, Magallanes Drive, Intramuros, 2018 (02).jpg",
+  "author": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jeepney,_Magallanes_Drive,_Intramuros,_2018_(02).jpg"
+ },
+ "ph/tarsier": {
+  "file": "Philippine tarsier (Carlito syrichta fraterculus) Bohol.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Philippine_tarsier_(Carlito_syrichta_fraterculus)_Bohol.jpg"
+ },
+ "ru/basil": {
+  "file": "Saint Basil's Cathedral in Moscow.jpg",
+  "author": "Tsy1980",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_in_Moscow.jpg"
+ },
+ "ru/winterpalace": {
+  "file": "RUS-2016-Aerial-SPB-Winter Palace (crop).jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:RUS-2016-Aerial-SPB-Winter_Palace_(crop).jpg"
+ },
+ "ru/redsquare": {
+  "file": "Kremlin and Red Square.1.jpg",
+  "author": "mos.ru",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kremlin_and_Red_Square.1.jpg"
+ },
+ "ru/pelmeni": {
+  "file": "Pelmeni Russian.jpg",
+  "author": "Eugene Kim @ Flickr",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pelmeni_Russian.jpg"
+ },
+ "ru/blini": {
+  "file": "50 блінкоў на талерцы 240 мм.jpg",
+  "author": "Maksim L.",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:50_%D0%B1%D0%BB%D1%96%D0%BD%D0%BA%D0%BE%D1%9E_%D0%BD%D0%B0_%D1%82%D0%B0%D0%BB%D0%B5%D1%80%D1%86%D1%8B_240_%D0%BC%D0%BC.jpg"
+ },
+ "ru/balalaika": {
+  "file": "3 string prim balalaika.png",
+  "author": "User:MaGz96",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:3_string_prim_balalaika.png"
+ },
+ "ru/bolshoi": {
+  "file": "Moscow-Bolshoi-Theare-1.jpg",
+  "author": "DmitriyGuryanov",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Moscow-Bolshoi-Theare-1.jpg"
+ },
+ "ru/matryoshka": {
+  "file": "Russian-Matroshka.jpg",
+  "author": "No machine-readable author provided. Fanghong assumed (based on copyright claims).",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Russian-Matroshka.jpg"
+ },
+ "ru/baikal": {
+  "file": "Baikal.A2001296.0420.250m-NASA.jpg",
+  "author": "Jacques Descloitres, MODIS Land Rapid Response Team, NASA/GSFC",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Baikal.A2001296.0420.250m-NASA.jpg"
+ },
+ "au/opera": {
+  "file": "Sydney Opera House 2026.jpg",
+  "author": "BAVhah",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sydney_Opera_House_2026.jpg"
+ },
+ "au/bridge": {
+  "file": "Sydney Harbour Bridge-16 October 2025.jpg",
+  "author": "Servite et contribuere",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sydney_Harbour_Bridge-16_October_2025.jpg"
+ },
+ "au/uluru": {
+  "file": "ULURU.jpg",
+  "author": "Ek2030372672",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ULURU.jpg"
+ },
+ "au/meatpie": {
+  "file": "Meat pie.jpg",
+  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 17-40mm f/4 L",
+  "license": "GFDL 1.2",
+  "source": "https://commons.wikimedia.org/wiki/File:Meat_pie.jpg"
+ },
+ "au/pavlova": {
+  "file": "Pavlova dessert.JPG",
+  "author": "Hazel Fowler",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pavlova_dessert.JPG"
+ },
+ "au/didgeridoo": {
+  "file": "Australiandidgeridoos.jpg",
+  "author": "Hmarin",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Australiandidgeridoos.jpg"
+ },
+ "au/corroboree": {
+  "file": "Dancers (6971655511).jpg",
+  "author": "Eva Rinaldi",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dancers_(6971655511).jpg"
+ },
+ "au/kangaroo": {
+  "file": "Forester kangaroo (Macropus giganteus tasmaniensis) juvenile hopping Esk Valley.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Forester_kangaroo_(Macropus_giganteus_tasmaniensis)_juvenile_hopping_Esk_Valley.jpg"
+ },
+ "au/koala": {
+  "file": "Koala climbing tree.jpg",
+  "author": "Diliff",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg"
+ },
+ "au/reef": {
+  "file": "Great Barrier Reef 005 (5389541898).jpg",
+  "author": "Steve Evans from Citizen of the World",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Great_Barrier_Reef_005_(5389541898).jpg"
+ },
+ "hi/iolani": {
+  "file": "Iolani Palace (51872681413).jpg",
+  "author": "Gage Skidmore from Surprise, AZ, United States of America",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Iolani_Palace_(51872681413).jpg"
+ },
+ "hi/aloha": {
+  "file": "Aloha Tower (5651869378).jpg",
+  "author": "Daniel Ramirez from Honolulu, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aloha_Tower_(5651869378).jpg"
+ },
+ "hi/waikiki": {
+  "file": "City of Waikiki view.jpg",
+  "author": "Pickle the cool",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:City_of_Waikiki_view.jpg"
+ },
+ "hi/poke": {
+  "file": "Shoyu and onion poke.jpg",
+  "author": "Aquateamhungerforce",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shoyu_and_onion_poke.jpg"
+ },
+ "hi/locomoco": {
+  "file": "Loco moco (32605169782).jpg",
+  "author": "California Cow from Seattle, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Loco_moco_(32605169782).jpg"
+ },
+ "hi/ukulele": {
+  "file": "Kumalae ukulele of c. 1910.webm",
+  "author": "St Cecilia's Hall: all things musical instruments",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kumalae_ukulele_of_c._1910.webm"
+ },
+ "hi/hula": {
+  "file": "Hula Kahiko Hawaii Volcanoes National Park 01.jpg",
+  "author": "Ron Ardis",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hula_Kahiko_Hawaii_Volcanoes_National_Park_01.jpg"
+ },
+ "hi/kilauea": {
+  "file": "Episode 4 of Kilauea's December 2024 eruption 2025-01-16.jpg",
+  "author": "USGS/K. Lynn",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Episode_4_of_Kilauea%27s_December_2024_eruption_2025-01-16.jpg"
+ },
+ "hi/lei": {
+  "file": "Lei pikake.jpg",
+  "author": "Sanba38",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lei_pikake.jpg"
+ },
+ "us/liberty": {
+  "file": "Front view of Statue of Liberty (cropped).jpg",
+  "author": "AskALotl",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Front_view_of_Statue_of_Liberty_(cropped).jpg"
+ },
+ "us/whitehouse": {
+  "file": "White House north and south sides.jpg",
+  "author": "(top)Cezary p(bottom)MattWade",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:White_House_north_and_south_sides.jpg"
+ },
+ "us/timessquare": {
+  "file": "New york times square-terabass.jpg",
+  "author": "Terabass",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg"
+ },
+ "us/hamburger": {
+  "file": "RedDot Burger.jpg",
+  "author": "Hongreddotbrewhouse",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:RedDot_Burger.jpg"
+ },
+ "us/hotdog": {
+  "file": "Hot dog with mustard.png",
+  "author": "Czar, original photographed by Renee Comet",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Hot_dog_with_mustard.png"
+ },
+ "us/broadway": {
+  "file": "Various Pictures from New York City - September, 2025.jpg",
+  "author": "Corey Seeman",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Various_Pictures_from_New_York_City_-_September,_2025.jpg"
+ },
+ "us/grandcanyon": {
+  "file": "Canyon River Tree (165872763).jpeg",
+  "author": "Lennart Sikkema",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg"
+ },
+ "us/hollywood": {
+  "file": "Hollywood sign (8485145044).jpg",
+  "author": "Gnaphron",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hollywood_sign_(8485145044).jpg"
+ },
+ "ca/cntower": {
+  "file": "Toronto - ON - Toronto Harbourfront7.jpg",
+  "author": "Wladyslaw",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Toronto_-_ON_-_Toronto_Harbourfront7.jpg"
+ },
+ "ca/parliament": {
+  "file": "Ottawa - ON - Stadtansicht.jpg",
+  "author": "Wladyslaw",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ottawa_-_ON_-_Stadtansicht.jpg"
+ },
+ "ca/moraine": {
+  "file": "Moraine Lake 17092005.jpg",
+  "author": "Gorgo",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg"
+ },
+ "ca/poutine": {
+  "file": "Food at WIkimanian 2017 02.jpg",
+  "author": "Camelia.boban",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Food_at_WIkimanian_2017_02.jpg"
+ },
+ "ca/maple": {
+  "file": "Maple syrup.jpg",
+  "author": "User:Miguel Andrade",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Maple_syrup.jpg"
+ },
+ "ca/throat": {
+  "file": "Throat singing 1995-06-18.jpg",
+  "author": "Ansgar Walk",
+  "license": "CC BY-SA 2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:Throat_singing_1995-06-18.jpg"
+ },
+ "ca/niagara": {
+  "file": "3Falls Niagara.jpg",
+  "author": "Saffron Blaze",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:3Falls_Niagara.jpg"
+ },
+ "ca/hockey": {
+  "file": "Pittsburgh Penguins, Washington Capitals, Bryan Rust (33744033514).jpg",
+  "author": "Keith Allison from Hanover, MD, USA",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pittsburgh_Penguins,_Washington_Capitals,_Bryan_Rust_(33744033514).jpg"
+ },
+ "mx/chichen": {
+  "file": "Chichen Itza 3.jpg",
+  "author": "Daniel Schwen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chichen_Itza_3.jpg"
+ },
+ "mx/teotihuacan": {
+  "file": "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg",
+  "author": "Hdlrosa",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg"
+ },
+ "mx/zocalo": {
+  "file": "Zócalo, Ciudad de México (32846556446) (cropped).jpg",
+  "author": "Comisión Mexicana de Filmaciones from México D. F., México",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Z%C3%B3calo,_Ciudad_de_M%C3%A9xico_(32846556446)_(cropped).jpg"
+ },
+ "mx/taco": {
+  "file": "001 Tacos de carnitas, carne asada y al pastor.jpg",
+  "author": "Larry Miller",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg"
+ },
+ "mx/guacamole": {
+  "file": "Guacamole IMGP1271.jpg",
+  "author": "Nikodem Nijaki",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Guacamole_IMGP1271.jpg"
+ },
+ "mx/mariachi": {
+  "file": "La Vikina mariachi.webm",
+  "author": "Isacdaavid",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:La_Vikina_mariachi.webm"
+ },
+ "mx/jarabe": {
+  "file": "Folkloric Dance of Jalisco, Mexico in Puerto Vallarta.jpg",
+  "author": "Lisette Lebaillif",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Folkloric_Dance_of_Jalisco,_Mexico_in_Puerto_Vallarta.jpg"
+ },
+ "mx/muertos": {
+  "file": "Catrina 3.jpg",
+  "author": "Paolaricaurte",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Catrina_3.jpg"
+ },
+ "mx/pinata": {
+  "file": "PIÑATA.jpg",
+  "author": "No machine-readable author provided. JEDIKNIGHT1970 assumed (based on copyright claims).",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:PI%C3%91ATA.jpg"
+ },
+ "br/christ": {
+  "file": "Christ the Redeemer - Cristo Redentor.jpg",
+  "author": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Christ_the_Redeemer_-_Cristo_Redentor.jpg"
+ },
+ "br/cathedral": {
+  "file": "Catedral Metropolitana de Brasilia.jpg",
+  "author": "Tissiana de A. de Souza",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Catedral_Metropolitana_de_Brasilia.jpg"
+ },
+ "br/sugarloaf": {
+  "file": "Pão de Açucar - Sugarloaf Mountain - Zuckerhut - 2022.jpg",
+  "author": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:P%C3%A3o_de_A%C3%A7ucar_-_Sugarloaf_Mountain_-_Zuckerhut_-_2022.jpg"
+ },
+ "br/churrasco": {
+  "file": "Churrasco00003.jpg",
+  "author": "Leonardo Sakaki",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Churrasco00003.jpg"
+ },
+ "br/paodequeijo": {
+  "file": "Cheesebread.jpg",
+  "author": "Murilo manzini",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cheesebread.jpg"
+ },
+ "br/samba": {
+  "file": "Originais do Samba.tif",
+  "author": "UnknownUnknown",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Originais_do_Samba.tif"
+ },
+ "br/carnival": {
+  "file": "Desfile Portela 2014 (906185).jpg",
+  "author": "Fernando Frazão/Agência Brasil",
+  "license": "CC BY 3.0 br",
+  "source": "https://commons.wikimedia.org/wiki/File:Desfile_Portela_2014_(906185).jpg"
+ },
+ "br/capoeira": {
+  "file": "Roda de Capoeira tradicional do Engenho da Rainha 5.jpg",
+  "author": "Estela Neto",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Roda_de_Capoeira_tradicional_do_Engenho_da_Rainha_5.jpg"
+ },
+ "br/amazon": {
+  "file": "Amazon17 (5641020319).jpg",
+  "author": "CIAT",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Amazon17_(5641020319).jpg"
+ },
+ "br/iguazu": {
+  "file": "Aerial Foz de Iguaçu 26 Nov 2005.jpg",
+  "author": "Mariordo (Mario Roberto Durán Ortiz)",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aerial_Foz_de_Igua%C3%A7u_26_Nov_2005.jpg"
+ },
+ "gb/bigben": {
+  "file": "Elizabeth Tower and the north front of the Palace of Westminster, London.jpg",
+  "author": "Christian David",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Elizabeth_Tower_and_the_north_front_of_the_Palace_of_Westminster,_London.jpg"
+ },
+ "gb/towerbridge": {
+  "file": "Tower Bridge at Dawn.jpg",
+  "author": "Fuzzypiggy",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tower_Bridge_at_Dawn.jpg"
+ },
+ "gb/buckingham": {
+  "file": "Buckingham Palace London Morning 2020 01 (cropped).jpg",
+  "author": "Julian Herzog (Website)",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Buckingham_Palace_London_Morning_2020_01_(cropped).jpg"
+ },
+ "gb/fishchips": {
+  "file": "Fish and chips blackpool.jpg",
+  "author": "Matthias Meckel",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg"
+ },
+ "gb/tea": {
+  "file": "Afternoon meal in Tiffin.jpg",
+  "author": "Peachyeung316",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Afternoon_meal_in_Tiffin.jpg"
+ },
+ "gb/beatles": {
+  "file": "The Beatles 1963 Dezo Hoffman Capitol Records press photo 2.jpg",
+  "author": "Dezo Hoffmann, Distributed by Capitol Records",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Beatles_1963_Dezo_Hoffman_Capitol_Records_press_photo_2.jpg"
+ },
+ "gb/bagpipe": {
+  "file": "HighlandersPiperMajor.jpg",
+  "author": "Chris 73 at en.wikipedia",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:HighlandersPiperMajor.jpg"
+ },
+ "gb/globe": {
+  "file": "Restaurante The Swan, Londres, Inglaterra, 2014-08-11, DD 113.jpg",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Restaurante_The_Swan,_Londres,_Inglaterra,_2014-08-11,_DD_113.jpg"
+ },
+ "gb/stonehenge": {
+  "file": "Stonehenge2007 07 30.jpg",
+  "author": "garethwiscombe",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stonehenge2007_07_30.jpg"
+ },
+ "gb/guard": {
+  "file": "Guard of Buckingham Palace.JPG",
+  "author": "MaryG90",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Guard_of_Buckingham_Palace.JPG"
+ },
+ "fr/eiffel": {
+  "file": "Tour Eiffel Wikimedia Commons (cropped).jpg",
+  "author": "Benh LIEU SONG",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg"
+ },
+ "fr/louvre": {
+  "file": "Louvre Museum Wikimedia Commons.jpg",
+  "author": "Benh LIEU SONG (Flickr)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Louvre_Museum_Wikimedia_Commons.jpg"
+ },
+ "fr/arc": {
+  "file": "Arc de Triomphe - Août 2026.jpg",
+  "author": "ZeusUpsistos",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Arc_de_Triomphe_-_Ao%C3%BBt_2026.jpg"
+ },
+ "fr/croissant": {
+  "file": "Croissant-Petr Kratochvil.jpg",
+  "author": "Petr Kratochvil",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Croissant-Petr_Kratochvil.jpg"
+ },
+ "fr/baguette": {
+  "file": "Baguettes, Paris, France - panoramio.jpg",
+  "author": "Nick Thweatt",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Baguettes,_Paris,_France_-_panoramio.jpg"
+ },
+ "fr/macaron": {
+  "file": "VanillaMacaron.jpg",
+  "author": "Michelle Naherny",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:VanillaMacaron.jpg"
+ },
+ "fr/accordion": {
+  "file": "A converter free-bass piano-accordion and a Russian bayan.jpg",
+  "author": "Necz0r",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_converter_free-bass_piano-accordion_and_a_Russian_bayan.jpg"
+ },
+ "fr/garnier": {
+  "file": "Paris Opera full frontal architecture, May 2009.jpg",
+  "author": "Peter Rivera",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Paris_Opera_full_frontal_architecture,_May_2009.jpg"
+ },
+ "fr/versailles": {
+  "file": "Versailles Palace (FRA) – Equestrian Olympic Venue.jpg",
+  "author": "ToucanWings",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Versailles_Palace_(FRA)_%E2%80%93_Equestrian_Olympic_Venue.jpg"
+ },
+ "fr/montsaintmichel": {
+  "file": "Mont-Saint-Michel vu du ciel.jpg",
+  "author": "Amaustan",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mont-Saint-Michel_vu_du_ciel.jpg"
+ },
+ "it/colosseum": {
+  "file": "Colosseo 2020.jpg",
+  "author": "FeaturedPics",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg"
+ },
+ "it/pisa": {
+  "file": "Italy - Pisa - Leaning Tower.jpg",
+  "author": "Arne Müseler",
+  "license": "CC BY-SA 3.0 de",
+  "source": "https://commons.wikimedia.org/wiki/File:Italy_-_Pisa_-_Leaning_Tower.jpg"
+ },
+ "it/venice": {
+  "file": "View of the Grand Canal from Rialto to Ca'Foscari.jpg",
+  "author": "Didier Descouens",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:View_of_the_Grand_Canal_from_Rialto_to_Ca%27Foscari.jpg"
+ },
+ "it/pizza": {
+  "file": "Neapolitan pizza at Trappica (48701940197).jpg",
+  "author": "Bex Walton from London, England",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Neapolitan_pizza_at_Trappica_(48701940197).jpg"
+ },
+ "it/pasta": {
+  "file": "004 2015 06 07 Kurven und Spiralen.jpg",
+  "author": "Friedrich Haag",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:004_2015_06_07_Kurven_und_Spiralen.jpg"
+ },
+ "it/gelato": {
+  "file": "Delicious Gelato on display.jpg",
+  "author": "EquipmentAndConcepts",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Delicious_Gelato_on_display.jpg"
+ },
+ "it/scala": {
+  "file": "Exterior Teatro Alla Scala high quality 01.jpg",
+  "author": "John Picken",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Exterior_Teatro_Alla_Scala_high_quality_01.jpg"
+ },
+ "it/carnevale": {
+  "file": "Venice Carnival - Masked Lovers (2010).jpg",
+  "author": "Frank Kovalchek from Anchorage, Alaska, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Venice_Carnival_-_Masked_Lovers_(2010).jpg"
+ },
+ "it/trevi": {
+  "file": "Trevi Fountain - Roma.jpg",
+  "author": "NikonZ7II",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Trevi_Fountain_-_Roma.jpg"
+ },
+ "es/sagrada": {
+  "file": "SF maig 2 cropped.jpg",
+  "author": "Canaan",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:SF_maig_2_cropped.jpg"
+ },
+ "es/alhambra": {
+  "file": "Dawn Charles V Palace Alhambra Granada Andalusia Spain.jpg",
+  "author": "Jebulon",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dawn_Charles_V_Palace_Alhambra_Granada_Andalusia_Spain.jpg"
+ },
+ "es/plazamayor": {
+  "file": "Madrid Plaza Mayor (48733706273).jpg",
+  "author": "Jorge Franganillo",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Madrid_Plaza_Mayor_(48733706273).jpg"
+ },
+ "es/paella": {
+  "file": "01 Paella Valenciana original.jpg",
+  "author": "Jan Harenburg",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:01_Paella_Valenciana_original.jpg"
+ },
+ "es/churro": {
+  "file": "Chocolate con churros (27343655726).jpg",
+  "author": "Joy",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chocolate_con_churros_(27343655726).jpg"
+ },
+ "es/guitar": {
+  "file": "Tapplates1.jpg",
+  "author": "LoverOfArt",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tapplates1.jpg"
+ },
+ "es/flamenco": {
+  "file": "Belen maya.jpg",
+  "author": "Wikimedia Commons",
+  "license": "Attribution",
+  "source": "https://commons.wikimedia.org/wiki/File:Belen_maya.jpg"
+ },
+ "es/castell": {
+  "file": "Colla Vella dels Xiquets de Valls - Primer 2de9 amb folre i manilles descarregat de la història - Diada de Santa Úrsula 1994.jpg",
+  "author": "Colla Vella dels Xiquets de Valls",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colla_Vella_dels_Xiquets_de_Valls_-_Primer_2de9_amb_folre_i_manilles_descarregat_de_la_hist%C3%B2ria_-_Diada_de_Santa_%C3%9Arsula_1994.jpg"
+ },
+ "eg/pyramid": {
+  "file": "Pyramids of the Giza Necropolis.jpg",
+  "author": "KennyOMG",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg"
+ },
+ "eg/sphinx": {
+  "file": "Sphinx with the third pyramid.jpg",
+  "author": "Hesham Ebaid",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sphinx_with_the_third_pyramid.jpg"
+ },
+ "eg/nile": {
+  "file": "Nile River, Feluccas, Aswan, Egypt.jpg",
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nile_River,_Feluccas,_Aswan,_Egypt.jpg"
+ },
+ "eg/koshary": {
+  "file": "Egyptian food Koshary.jpg",
+  "author": "Dina Said",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Egyptian_food_Koshary.jpg"
+ },
+ "eg/falafel": {
+  "file": "Falafels 2.jpg",
+  "author": "Popo le Chien",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Falafels_2.jpg"
+ },
+ "eg/darbuka": {
+  "file": "Goblet drum 01.jpg",
+  "author": "Original uploader and author was Room237 at en.wikipedia",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Goblet_drum_01.jpg"
+ },
+ "eg/tanoura": {
+  "file": "Whirlingdervishes.JPG",
+  "author": "myself",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Whirlingdervishes.JPG"
+ },
+ "eg/tut": {
+  "file": "CairoEgMuseumTaaMaskMostlyPhotographed.jpg",
+  "author": "Roland Unger",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:CairoEgMuseumTaaMaskMostlyPhotographed.jpg"
+ },
+ "eg/hieroglyph": {
+  "file": "Hieroglyphs from the tomb of Seti I.jpg",
+  "author": "unknown Egyptian scribe",
+  "license": "Copyrighted free use",
+  "source": "https://commons.wikimedia.org/wiki/File:Hieroglyphs_from_the_tomb_of_Seti_I.jpg"
+ },
+ "eg/abusimbel": {
+  "file": "Ramsis, Aswan Governorate, Egypt - panoramio.jpg",
+  "author": "youssef_alam",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ramsis,_Aswan_Governorate,_Egypt_-_panoramio.jpg"
+ },
+ "ke/kicc": {
+  "file": "KICC nairobi kenya.jpg",
+  "author": "Original uploader was Mkimemia at en.wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:KICC_nairobi_kenya.jpg"
+ },
+ "ke/fortjesus": {
+  "file": "Fort Jesus at the Mombasa Island.jpg",
+  "author": "Maingi030",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fort_Jesus_at_the_Mombasa_Island.jpg"
+ },
+ "ke/nairobi": {
+  "file": "A lone giraffe in Nairobi National Park.jpg",
+  "author": "The original uploader was Mkimemia at English Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_lone_giraffe_in_Nairobi_National_Park.jpg"
+ },
+ "ke/ugali": {
+  "file": "Ugali & Sukuma Wiki.jpg",
+  "author": "Paresh Jai from Nairobi, Kenya",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ugali_%26_Sukuma_Wiki.jpg"
+ },
+ "ke/nyamachoma": {
+  "file": "Goat meat being roasted.jpg",
+  "author": "Samuel Kiongo",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Goat_meat_being_roasted.jpg"
+ },
+ "ke/nyatiti": {
+  "file": "Nyatiti.jpg",
+  "author": "Pslarson2",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nyatiti.jpg"
+ },
+ "ke/adumu": {
+  "file": "Maasai 2012 05 31 2782 (7522645058).jpg",
+  "author": "Harvey Barrison from Massapequa, NY, USA",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Maasai_2012_05_31_2782_(7522645058).jpg"
+ },
+ "ke/mara": {
+  "file": "Masai Mara at Sunset.jpg",
+  "author": "Danijel Mihajlovic",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Masai_Mara_at_Sunset.jpg"
+ },
+ "ke/nakuru": {
+  "file": "Lake-Nakuru-Baboon-Hill-View.JPG",
+  "author": "Bjørn Christian Tørrissen",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lake-Nakuru-Baboon-Hill-View.JPG"
+ },
+ "za/union": {
+  "file": "Uniegebou.jpg",
+  "author": "Davinci77",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Uniegebou.jpg"
+ },
+ "za/castle": {
+  "file": "Castle of Good Hope, Cape Town 01.jpg",
+  "author": "Bernard Gagnon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Castle_of_Good_Hope,_Cape_Town_01.jpg"
+ },
+ "za/tablemountain": {
+  "file": "Table Mountain DanieVDM.jpg",
+  "author": "Danie van der Merwe from Cape Town, South Africa",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg"
+ },
+ "za/bobotie": {
+  "file": "Bobotie, South African dish.jpg",
+  "author": "Olga Ernst",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bobotie,_South_African_dish.jpg"
+ },
+ "za/biltong": {
+  "file": "Sliced Biltong.jpg",
+  "author": "Delia du Plessis",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sliced_Biltong.jpg"
+ },
+ "za/gumboot": {
+  "file": "Bootsa.jpg",
+  "author": "Laura SA at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bootsa.jpg"
+ },
+ "za/kruger": {
+  "file": "Kruger Zebra.JPG",
+  "author": "Nithin bolar k",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kruger_Zebra.JPG"
+ },
+ "za/penguin": {
+  "file": "Boulders Beach Suedafrika.jpg",
+  "author": "Olga Ernst",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Boulders_Beach_Suedafrika.jpg"
+ },
+ "mg/rova": {
+  "file": "Reconstructed Rova Antananarivo Madagascar.jpg",
+  "author": "Hery Zo Rakotondramanana",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Reconstructed_Rova_Antananarivo_Madagascar.jpg"
+ },
+ "mg/ambohimanga": {
+  "file": "View of Ambohimanga sacred hill Madagascar.JPG",
+  "author": "Lemurbaby",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:View_of_Ambohimanga_sacred_hill_Madagascar.JPG"
+ },
+ "mg/tana": {
+  "file": "Lake Anosy, Central Antananarivo, Capital of Madagascar, Photo by Sascha Grabow.jpg",
+  "author": "Sascha Grabow www.saschagrabow.com",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lake_Anosy,_Central_Antananarivo,_Capital_of_Madagascar,_Photo_by_Sascha_Grabow.jpg"
+ },
+ "mg/romazava": {
+  "file": "Madagaskar stew 2019-10-01.jpg",
+  "author": "Z thomas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Madagaskar_stew_2019-10-01.jpg"
+ },
+ "mg/rice": {
+  "file": "Achards de mangue et citron lemon mango achar Madagascar.jpg",
+  "author": "Jean-Louis Vandevivère",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Achards_de_mangue_et_citron_lemon_mango_achar_Madagascar.jpg"
+ },
+ "mg/valiha": {
+  "file": "Valiha player in Ambohimahasoa.jpg",
+  "author": "Rob Hooft",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Valiha_player_in_Ambohimahasoa.jpg"
+ },
+ "mg/hiragasy": {
+  "file": "HiragasyAmpefy.JPG",
+  "author": "Lemurbaby (talk)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:HiragasyAmpefy.JPG"
+ },
+ "mg/lemur": {
+  "file": "Ring-tailed lemur (Lemur catta).jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg"
+ },
+ "mg/baobab": {
+  "file": "Adansonia grandidieri Pat Hooper.jpg",
+  "author": "Pat Hooper from Chicago, IL, USA",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Adansonia_grandidieri_Pat_Hooper.jpg"
+ },
+ "qa/doha": {
+  "file": "The Pearl Marina in Nov 2013.jpg",
+  "author": "Alex Sergeev (www.asergeev.com)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Pearl_Marina_in_Nov_2013.jpg"
+ },
+ "qa/machboos": {
+  "file": "Kabsa.jpg",
+  "author": "Basel15 at en.wikipedia",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Kabsa.jpg"
+ },
+ "qa/luqaimat": {
+  "file": "Sam'dan lokma tatlisi.jpg",
+  "author": "elif ayse",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sam%27dan_lokma_tatlisi.jpg"
+ },
+ "qa/dhow": {
+  "file": "Dhow znz.jpg",
+  "author": "Muhammad Mahdi Karim",
+  "license": "GFDL 1.2",
+  "source": "https://commons.wikimedia.org/wiki/File:Dhow_znz.jpg"
+ },
+ "qa/ardah": {
+  "file": "Jenadriyah 27 (12).JPG",
+  "author": "Abodi009",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jenadriyah_27_(12).JPG"
+ },
+ "qa/souq": {
+  "file": "Souq Waqif, Doha, Catar, 2013-08-05, DD 84.JPG",
+  "author": "Diego Delso",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Souq_Waqif,_Doha,_Catar,_2013-08-05,_DD_84.JPG"
+ },
+ "ae/burj": {
+  "file": "Burj Khalifa (16260269606).jpg",
+  "author": "Laika ac",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(16260269606).jpg"
+ },
+ "ae/palm": {
+  "file": "Artificial Archipelagos, Dubai, United Arab Emirates ISS022-E-024940 lrg (cropped).jpg",
+  "author": "Member of the Expedition 22 crew.",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Artificial_Archipelagos,_Dubai,_United_Arab_Emirates_ISS022-E-024940_lrg_(cropped).jpg"
+ },
+ "ae/harees": {
+  "file": "Armenian Harisa.JPG",
+  "author": "Ketone16",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Armenian_Harisa.JPG"
+ },
+ "ae/dates": {
+  "file": "Dates005.jpg",
+  "author": "Nepenthes",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dates005.jpg"
+ },
+ "ae/oud": {
+  "file": "Ūd MET DP340079.jpg",
+  "author": "Creator:Manol (Emmanuel Venios)",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:%C5%AAd_MET_DP340079.jpg"
+ },
+ "ae/falcon": {
+  "file": "A falcon and his handler.jpg",
+  "author": "Eva Marie D. Geonzon",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_falcon_and_his_handler.jpg"
+ },
+ "sa/kingdom": {
+  "file": "Kingdom Centre Riyadh 2024.jpeg",
+  "author": "Hamza A. Durrani",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kingdom_Centre_Riyadh_2024.jpeg"
+ },
+ "sa/riyadh": {
+  "file": "Riyadh Skyline.jpg",
+  "author": "B.alotaby",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Riyadh_Skyline.jpg"
+ },
+ "sa/kabsa": {
+  "file": "Machboos (cropped).JPG",
+  "author": "Miansari66",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Machboos_(cropped).JPG"
+ },
+ "sa/coffee": {
+  "file": "A dallah a traditional Arabic coffee pot with cups and coffee beans.jpg",
+  "author": "Canbel",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_dallah_a_traditional_Arabic_coffee_pot_with_cups_and_coffee_beans.jpg"
+ },
+ "sa/rebab": {
+  "file": "Rebab-Tiga tali (cropped).png",
+  "author": "Rebab tiga tali",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rebab-Tiga_tali_(cropped).png"
+ },
+ "sa/ardah": {
+  "file": "Jenadriyah 27 (12).JPG",
+  "author": "Abodi009",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jenadriyah_27_(12).JPG"
+ },
+ "sa/desert": {
+  "file": "Rub al Khali 002.JPG",
+  "author": "Nepenthes",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Rub_al_Khali_002.JPG"
+ },
+ "sa/camel": {
+  "file": "Camelus dromedarius in Nuweiba.jpg",
+  "author": "Florian Prischl",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg"
+ },
+ "aq/jangbogo": {
+  "file": "Jang Bogo Station South View 1.jpg",
+  "author": "Σρτ",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jang_Bogo_Station_South_View_1.jpg"
+ },
+ "aq/antarctica": {
+  "file": "Transantarctic pho 2017334 lrg.jpg",
+  "author": "Chris Larsen, NASA's Operation IceBridge mission",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Transantarctic_pho_2017334_lrg.jpg"
+ },
+ "aq/araon": {
+  "file": "RV Araon and Asian Forum For Polar Sciences Women Group.jpg",
+  "author": "Oktar ITU PolReC",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:RV_Araon_and_Asian_Forum_For_Polar_Sciences_Women_Group.jpg"
+ },
+ "aq/station": {
+  "file": "Permanent and summer-only bases at Antarctica.png",
+  "author": "Xoocit",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Permanent_and_summer-only_bases_at_Antarctica.png"
+ },
+ "aq/gentoo": {
+  "file": "Gentoo penguin colony Antarctica.png",
+  "author": "Parikshit Sharma Photography",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gentoo_penguin_colony_Antarctica.png"
+ },
+ "aq/emperor": {
+  "file": "Aptenodytes forsteri -Snow Hill Island, Antarctica -adults and juvenile-8.jpg",
+  "author": "Ian Duffy from UK",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg"
+ },
+ "aq/seal": {
+  "file": "Mikkelsen Harbour-2016-Trinity Island (D'Hainaut Island)–Weddell seal (Leptonychotes weddellii) 03.jpg",
+  "author": "Godot13",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mikkelsen_Harbour-2016-Trinity_Island_(D%27Hainaut_Island)%E2%80%93Weddell_seal_(Leptonychotes_weddellii)_03.jpg"
+ },
+ "aq/krill": {
+  "file": "Antarctic krill (Euphausia superba).jpg",
+  "author": "Krill666.jpg: Uwe Kils I am willing to give the image in 1700 resolution to Wikipedia Uwe Kils",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Antarctic_krill_(Euphausia_superba).jpg"
+ },
+ "aq/iceberg": {
+  "file": "Iceberg in the Arctic with its underside exposed.jpg",
+  "author": "AWeith",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Iceberg_in_the_Arctic_with_its_underside_exposed.jpg"
+ },
+ "aq/aurora": {
+  "file": "Aurora borealis over Eielson Air Force Base, Alaska.jpg",
+  "author": "United States Air Force photo by Senior Airman Joshua Strang",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg"
+ },
+ "aq/icecore": {
+  "file": "Icecore 4.jpg",
+  "author": "Photo by Lonnie Thompson, Byrd Polar Research Center, Ohio State University.",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Icecore_4.jpg"
+ },
+ "ar/dasan": {
+  "file": "Ny-Aalesund IMG 6479 DASAN korea IPEV france.JPG",
+  "author": "Bjoertvedt",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ny-Aalesund_IMG_6479_DASAN_korea_IPEV_france.JPG"
+ },
+ "ar/nyalesund": {
+  "file": "Ny-Ålesund 2013 06 07 3603.jpg",
+  "author": "Harvey Barrison",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ny-%C3%85lesund_2013_06_07_3603.jpg"
+ },
+ "ar/svalbard": {
+  "file": "Albert I Land IMG 4940 Smeerenburgbreen.JPG",
+  "author": "Bjoertvedt",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Albert_I_Land_IMG_4940_Smeerenburgbreen.JPG"
+ },
+ "ar/inuit": {
+  "file": "Distribution of Inuit in Canada (2021).svg",
+  "author": "Dragon401k",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Distribution_of_Inuit_in_Canada_(2021).svg"
+ },
+ "ar/igloo": {
+  "file": "Eskimo building a snow house south of Cape St. David.jpg",
+  "author": "Frank and Frances Carpenter",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Eskimo_building_a_snow_house_south_of_Cape_St._David.jpg"
+ },
+ "ar/polarbear": {
+  "file": "Polar Bear - Alaska (cropped).jpg",
+  "author": "Alan Wilson",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Polar_Bear_-_Alaska_(cropped).jpg"
+ },
+ "ar/fox": {
+  "file": "Vulpes lagopus in Iceland (cropped 3).jpg",
+  "author": "Jonatan Pie (unsplash.com/@r3dmax)",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg"
+ },
+ "ar/walrus": {
+  "file": "Walrus in the Russian Arctic National Park, Novaya Zemlya 2015-2.jpg",
+  "author": "Nixette",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg"
+ },
+ "ar/reindeer": {
+  "file": "Svalbardrein-in-Tempelfjorden.jpg",
+  "author": "Bjørn Christian Tørrissen",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Svalbardrein-in-Tempelfjorden.jpg"
+ },
+ "ar/aurora": {
+  "file": "Aurora borealis over Eielson Air Force Base, Alaska.jpg",
+  "author": "United States Air Force photo by Senior Airman Joshua Strang",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Aurora_borealis_over_Eielson_Air_Force_Base,_Alaska.jpg"
+ },
+ "ar/midnightsun": {
+  "file": "Midnight sun.jpg",
+  "author": "Yan Zhang",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Midnight_sun.jpg"
+ },
+ "ar/seaice": {
+  "file": "ARCSIX Analyzes Arctic Sea Ice Loss (153113 - photo lrg).jpg",
+  "author": "Photographs and video by Gary Banziger (NASA Langley) and Ralph Kahn (NASA GSFC/University of Colorado Boulder). Story b",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:ARCSIX_Analyzes_Arctic_Sea_Ice_Loss_(153113_-_photo_lrg).jpg"
+ },
+ "us/jazz": {
+  "file": "Louis Armstrong in Color (restored).jpg",
+  "author": "Harry Warnecke / Gus Schoenbaechler",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Louis_Armstrong_in_Color_(restored).jpg"
+ },
+ "ca/cirque": {
+  "file": "Cirque du Soleil2.jpg",
+  "author": "spcbrass",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cirque_du_Soleil2.jpg"
+ },
+ "es/tomatina": {
+  "file": "La Tomatina (25.08.2010) - Spain, Buñol 09.jpg",
+  "author": "flydime",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:La_Tomatina_(25.08.2010)_-_Spain,_Bu%C3%B1ol_09.jpg"
+ },
+ "ae/ayyala": {
+  "file": "Ayyala.jpg",
+  "author": "Rashed AlSumaiti",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Ayyala.jpg"
+ },
+ "sa/hegra": {
+  "file": "Qasr al Farid.JPG",
+  "author": "Richard.hargas",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Qasr_al_Farid.JPG"
+ },
+ "kr/namsan": {
+  "file": "NamsanTower (Cropped).jpeg",
+  "author": "EasyKL",
+  "license": "CC-BY-SA-3.0",
+  "source": "https://en.wikipedia.org/wiki/File:NamsanTower_(Cropped).jpeg"
+ },
+ "qa/mia": {
+  "file": "Museum of Islamic Art in Doha, Qatar (32673171432).jpg",
+  "author": "Ralf Steinberger from Milan, Berlin + Munich, Italy + Germany",
+  "license": "CC-BY-2.0",
+  "source": "https://en.wikipedia.org/wiki/File:Museum_of_Islamic_Art_in_Doha,_Qatar_(32673171432).jpg"
+ },
+ "qa/nmoq": {
+  "file": "Nmoq.jpg",
+  "author": "Msarg77",
+  "license": "CC-BY-SA-4.0",
+  "source": "https://en.wikipedia.org/wiki/File:Nmoq.jpg"
+ },
+ "qa/lusail": {
+  "file": "17 11 2021 - Visita ao Estádio Lusail (51688270420).jpg",
+  "author": "Palácio do Planalto from Brasilia, Brasil",
+  "license": "CC-BY-2.0",
+  "source": "https://en.wikipedia.org/wiki/File:17_11_2021_-_Visita_ao_Est%C3%A1dio_Lusail_(51688270420).jpg"
+ },
+ "ae/mosque": {
+  "file": "Sheikh Zayed Mosque view.jpg",
+  "author": "Wikiemirati",
+  "license": "CC-BY-SA-4.0",
+  "source": "https://en.wikipedia.org/wiki/File:Sheikh_Zayed_Mosque_view.jpg"
+ },
+ "ae/burjalarab": {
+  "file": "Burj Al Arab, Dubai, by Joi Ito Dec2007.jpg",
+  "author": "Joi Ito",
+  "license": "CC-BY-2.0",
+  "source": "https://en.wikipedia.org/wiki/File:Burj_Al_Arab,_Dubai,_by_Joi_Ito_Dec2007.jpg"
+ },
+ "aq/sejong": {
+  "file": "남극 세종기지(아리랑 2호) (596).jpeg",
+  "author": "Korea Aerospace Research Institute",
+  "license": "KOGL Type 1",
+  "source": "https://commons.wikimedia.org/wiki/File:%EB%82%A8%EA%B7%B9_%EC%84%B8%EC%A2%85%EA%B8%B0%EC%A7%80(%EC%95%84%EB%A6%AC%EB%9E%91_2%ED%98%B8)_(596).jpeg"
+ },
+ "it/tarantella": {
+  "file": "The tarantella dance (unknown date), by Edoardo Dalbono.jpg",
+  "author": "Eduardo Dalbono",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:The_tarantella_dance_(unknown_date),_by_Edoardo_Dalbono.jpg"
+ },
+ "za/vuvuzela": {
+  "file": "Vuvuzelas 1.jpg",
+  "author": "Caldwella",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vuvuzelas_1.jpg"
+ }
+}

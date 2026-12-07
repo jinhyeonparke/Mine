@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".validate": "$room.length <= 8",
+        "freeze": {
+          ".read": true,
+          ".write": true,
+          ".validate": "newData.hasChildren(['on', 'at'])",
+          "on": { ".validate": "newData.isBoolean()" },
+          "at": { ".validate": "newData.isNumber()" },
+          "$other": { ".validate": false }
+        }
+      }
+    }
+  }
+}

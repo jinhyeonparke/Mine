@@ -1,0 +1,8 @@
+{
+  "projects": { "default": "jinhyun-edu-apps" },
+  "targets": {
+    "jinhyun-edu-apps": {
+      "hosting": { "articlass": ["jinhyun-articlass"] }
+    }
+  }
+}

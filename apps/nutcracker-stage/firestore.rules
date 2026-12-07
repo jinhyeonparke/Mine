@@ -1,0 +1,100 @@
+rules_version = '2';
+
+// 호두까기 인형 선 그림 음악 무대 — Firestore 보안 규칙
+//  - 같은 반 코드에 들어온 사람(members)만 그 반의 작품을 읽고 쓸 수 있어요.
+//  - 작품 숨기기·삭제·초기화는 교사만 할 수 있어요.
+//  - 학생은 이름(최대 12자)만 저장해요. 다른 개인정보는 받지 않아요.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function classDoc(code) { return /databases/$(database)/documents/classes/$(code); }
+    function memberDoc(code) { return /databases/$(database)/documents/classes/$(code)/members/$(request.auth.uid); }
+    function pinDoc(code) { return /databases/$(database)/documents/classes/$(code)/admin/pin; }
+
+    function isMember(code) { return signedIn() && exists(memberDoc(code)); }
+    function isTeacher(code) {
+      return signedIn() && (
+        get(classDoc(code)).data.teacherUid == request.auth.uid ||
+        (exists(memberDoc(code)) && get(memberDoc(code)).data.role == 'teacher')
+      );
+    }
+    // 반 코드: 헷갈리는 글자(0, O, 1, I, L)를 뺀 대문자·숫자 5자리
+    function validCode(code) { return code.matches('^[A-HJKMNP-Z2-9]{5}$'); }
+
+    match /classes/{code} {
+      // 코드를 정확히 아는 사람만 반 정보를 볼 수 있어요 (반 목록 훑어보기 금지)
+      allow get: if signedIn();
+      allow list: if signedIn() && resource.data.teacherUid == request.auth.uid;
+      allow create: if signedIn() && validCode(code)
+        && request.resource.data.keys().hasOnly(['name', 'teacherUid', 'open', 'createdAt'])
+        && request.resource.data.teacherUid == request.auth.uid
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 30
+        && request.resource.data.open is bool
+        && request.resource.data.createdAt == request.time;
+      allow update: if isTeacher(code)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'open']);
+      // 반 삭제는 교사만 (작품·학생 기록을 먼저 지운 뒤 마지막에 지워요)
+      allow delete: if isTeacher(code);
+
+      // 교사 비밀번호: 아무도 읽을 수 없어요 (규칙 안에서만 비교)
+      match /admin/{docId} {
+        allow read: if false;
+        allow create: if docId == 'pin' && signedIn()
+          && getAfter(classDoc(code)).data.teacherUid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['pin'])
+          && request.resource.data.pin is string
+          && request.resource.data.pin.matches('^[0-9]{4,8}$');
+        allow update: if false;
+        allow delete: if isTeacher(code);
+      }
+
+      match /members/{uid} {
+        allow get: if signedIn() && (uid == request.auth.uid || isTeacher(code));
+        allow list: if isTeacher(code);
+        allow create: if signedIn() && uid == request.auth.uid && (
+          // 학생: 반이 열려 있을 때, 이름만
+          (
+            request.resource.data.keys().hasOnly(['nickname', 'role', 'joinedAt'])
+            && request.resource.data.role == 'student'
+            && request.resource.data.nickname is string
+            && request.resource.data.nickname.size() >= 1 && request.resource.data.nickname.size() <= 12
+            && get(classDoc(code)).data.open == true
+          ) ||
+          // 교사: 반을 만든 사람이거나, 교사 비밀번호를 아는 사람(다른 기기)
+          (
+            request.resource.data.keys().hasOnly(['nickname', 'role', 'joinedAt', 'pin'])
+            && request.resource.data.role == 'teacher'
+            && (
+              getAfter(classDoc(code)).data.teacherUid == request.auth.uid ||
+              request.resource.data.pin == get(pinDoc(code)).data.pin
+            )
+          )
+        );
+        allow update: if false;
+        // 별명을 바꿀 때는 지우고 다시 들어와요
+        allow delete: if signedIn() && (uid == request.auth.uid || isTeacher(code));
+      }
+
+      match /works/{workId} {
+        allow get, list: if isMember(code) && (resource.data.hidden == false || isTeacher(code));
+        allow create: if isMember(code)
+          && request.resource.data.keys().hasOnly(['title', 'stage', 'strokes', 'strokeCount', 'authorUid', 'authorName', 'createdAt', 'hidden'])
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.authorName == get(memberDoc(code)).data.nickname
+          && request.resource.data.title is string
+          && request.resource.data.title.size() >= 1 && request.resource.data.title.size() <= 30
+          && request.resource.data.stage in ['russian', 'waltz']
+          && request.resource.data.strokes is string
+          && request.resource.data.strokes.size() <= 700000
+          && request.resource.data.strokeCount is int
+          && request.resource.data.hidden == false
+          && request.resource.data.createdAt == request.time;
+        allow update: if isTeacher(code)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['hidden']);
+        allow delete: if isTeacher(code);
+      }
+    }
+  }
+}

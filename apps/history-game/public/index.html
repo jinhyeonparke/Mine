@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>조선시대 인생극장</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; text-align: center; margin: 0; padding: 0; background-color: #f6f0e1; color: #2c3e50; user-select: none; -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3, button, .player-tag, .stat-box, .my-score-pin { font-family: 'Jua', 'Noto Sans KR', sans-serif; font-weight: normal; }
+        h1, h2 { word-break: keep-all; }
+        .hidden { display: none !important; }
+        
+        button { padding: 15px 30px; font-size: 22px; font-weight: bold; color: white; background-color: #3498db; border: none; border-radius: 12px; cursor: pointer; margin: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        button:hover { background-color: #2980b9; }
+        button:active { transform: translateY(2px); box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        button { transition: background-color .15s, transform .05s; }
+        .btn-red { background-color: #e74c3c; } .btn-red:hover { background-color: #c0392b; }
+        .btn-green { background-color: #2ecc71; } .btn-green:hover { background-color: #27ae60; }
+        .btn-orange { background-color: #f39c12; } .btn-orange:hover { background-color: #d68910; }
+
+        .screen { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; position: relative; transition: background-color 0.5s ease; }
+        
+        /* 교사용 우측 상단 버튼 그룹 (가로 정렬) */
+        .teacher-top-right { position: absolute; top: 15px; right: 15px; z-index: 100; display: flex; gap: 10px; }
+        .teacher-top-right button { padding: 12px 20px; font-size: 20px; margin: 0; }
+        
+        .teacher-bottom-right { position: absolute; bottom: 20px; right: 20px; z-index: 100; }
+        .status-board { display: flex; gap: 15px; width: 95%; max-width: 1100px; margin-top: 20px; }
+        .status-col { flex: 1; background: white; padding: 15px; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); min-height: 350px; max-height: 500px; overflow-y: auto; text-align: left; }
+        .status-col h3 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; text-align: center; margin-top: 0; font-size: 22px; }
+        .player-tag { display: inline-block; background: #e8f4f8; color: #2c3e50; padding: 10px 14px; margin: 5px; border-radius: 20px; font-weight: bold; font-size: 17px; border: 2px solid #bce0ee; }
+        
+        .big-question { font-size: 4.5vh; font-weight: bold; color: #2c3e50; background: white; padding: 35px; border-radius: 20px; width: 85%; box-shadow: 0 8px 16px rgba(0,0,0,0.1); margin-bottom: 25px; line-height: 1.4; word-break: keep-all; }
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 85%; }
+        .option-box { background: white; font-size: 3.2vh; padding: 25px; border-radius: 15px; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,0.1); border-left: 12px solid #bdc3c7; text-align: left; }
+        
+        .input-box { font-size: 26px; padding: 15px; border-radius: 10px; border: 2px solid #bdc3c7; margin-bottom: 20px; text-align: center; width: 80%; max-width: 300px; }
+        
+        .student-option-btn { width: 90%; max-width: 580px; padding: 25px 30px; font-size: 3vh; margin: 12px; border-radius: 15px; background-color: white; color: #333; border: 4px solid #bdc3c7; font-weight: bold; text-align: left; box-shadow: 0 2px 4px rgba(0,0,0,0.05); line-height: 1.35; }
+        .student-option-btn:hover { background-color: white; }
+        .student-option-btn.selected { background-color: #fff3c4; border-color: #f39c12; color: #7a4f00; box-shadow: 0 0 0 4px rgba(243,156,18,0.25); }
+        .student-option-btn.selected::before { content: '✔ '; color: #e67e22; }
+        
+        .student-top-left-badge { position: absolute; top: 15px; left: 15px; display: flex; align-items: center; gap: 8px; background: white; padding: 8px 15px; border-radius: 25px; box-shadow: 0 3px 8px rgba(0,0,0,0.15); z-index: 100; border: 2px solid #3498db; }
+        .student-top-left-badge img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; background: #f3e6c8; }
+        .student-top-left-badge span { font-weight: bold; font-size: 18px; color: #2c3e50; }
+
+        .score-container { width: 90%; max-width: 600px; height: 42px; background-color: #ecf0f1; border-radius: 21px; position: relative; margin: 40px 0 35px; border: 2px solid #bdc3c7; box-sizing: border-box; }
+        .score-fill { height: 100%; border-radius: 19px; background: linear-gradient(90deg, #5dade2, #3498db, #1b4f72); width: 0%; transition: width 1s ease-out; }
+        .score-marker { position: absolute; top: 0; bottom: 0; width: 2px; background-color: white; z-index: 2; }
+        .score-label { position: absolute; top: 46px; font-size: 15px; font-weight: bold; transform: translateX(-50%); color: #7f8c8d; }
+        .my-score-pin { position: absolute; top: -38px; background: #3498db; color: white; padding: 6px 12px; border-radius: 10px; font-weight: bold; font-size: 18px; transform: translateX(-50%); transition: left 1s ease-out; z-index: 3; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .my-score-pin::after { content: ''; position: absolute; bottom: -10px; left: 50%; margin-left: -5px; border-width: 5px; border-style: solid; border-color: #3498db transparent transparent transparent; }
+
+        /* QR코드 팝업 모달 스타일 */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 9999; backdrop-filter: blur(3px); }
+        .modal-content { background: white; padding: 40px; border-radius: 20px; text-align: center; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.3); width: 80%; max-width: 400px; border: 4px solid #3498db; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: transparent; color: #7f8c8d; border: none; font-size: 32px; cursor: pointer; padding: 0; margin: 0; box-shadow: none; line-height: 1; transition: 0.2s; }
+        .modal-close:hover { background: transparent; color: #e74c3c; transform: scale(1.1); }
+        
+        /* 신분 캐릭터 카드 (전신 그림) */
+        .char-card { display: inline-flex; flex-direction: column; align-items: center; background: radial-gradient(circle at 50% 40%, #fffdf6 0%, #f3e6c8 100%); border-radius: 24px; padding: 14px 18px 10px; box-shadow: 0 6px 14px rgba(0,0,0,0.12); border: 4px solid var(--role-color, #bdc3c7); }
+        .char-card img { display: block; height: var(--h, 200px); width: auto; max-width: 70vw; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.15)); }
+        .char-card .role-name { margin-top: 6px; font-family: 'Jua', sans-serif; font-size: calc(var(--h, 200px) * 0.16); color: var(--role-color, #2c3e50); }
+        @keyframes pop-in { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.06); opacity: 1; } 100% { transform: scale(1); } }
+        .pop-in { animation: pop-in .45s ease-out both; }
+        .avatar { border-radius: 50%; object-fit: cover; background: #f3e6c8; }
+
+        /* 초기 화면 */
+        .init-sub { font-size: clamp(22px, 6vw, 10vh); color: #8d6e63; margin: 0; }
+        .init-title { font-size: clamp(44px, 13vw, 18vh); color: #3e2723; margin: 10px 0 20px; cursor: pointer; line-height: 1.1; text-shadow: 3px 3px 0 #ffe082; }
+        .init-desc { font-size: clamp(18px, 4.5vw, 40px); font-weight: bold; color: #5d4037; margin: 0 0 20px; }
+        .init-chars { width: 100%; max-width: 900px; display: flex; justify-content: center; align-items: flex-end; gap: clamp(4px, 2vw, 24px); margin-bottom: 10px; }
+        .init-chars img { height: clamp(90px, 22vh, 220px); width: auto; max-width: 23%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.15)); }
+
+        /* 상단 점수바가 있을 때는 그만큼 화면 높이를 줄여서 스크롤 없이 보이게 */
+        #s-top-bar:not(.hidden) ~ #s-waiting { min-height: calc(100vh - 200px); padding-top: 0; }
+
+        /* 가로로 든 태블릿: 보기를 2×2로 배치해서 한 화면에 다 보이게 */
+        @media (min-width: 900px) and (orientation: landscape) {
+            #s-options-container { display: grid !important; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1100px; width: 92% !important; }
+            #s-options-container .student-option-btn { width: 100%; max-width: none; margin: 0; font-size: clamp(22px, 3.8vh, 34px); padding: 28px 30px; }
+            #s-question-text { max-width: 1100px !important; width: 92% !important; box-sizing: border-box; font-size: clamp(24px, 4.2vh, 38px) !important; }
+            #s-question > h2 { margin: 4px 0 10px !important; }
+        }
+
+        @media (max-width: 700px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .status-board { flex-direction: column; }
+        }
+
+        /* 통계 박스 스타일 */
+        .stat-box { background: white; padding: 10px 25px; border-radius: 12px; font-size: 26px; font-weight: bold; border-width: 3px; border-style: solid; }
+
+        /* ================= 조선 테마 (한지 + 오방색) ================= */
+        :root { --paper: #f7f1e3; --ink: #3b2a1e; --line: #e6d7b5; --red: #c0503a; --blue: #2f5d8a; --yellow: #e0a526; --green: #3f8a5a; }
+
+        button { background-color: var(--blue); box-shadow: 0 4px 0 rgba(0,0,0,0.18), 0 6px 14px rgba(0,0,0,0.10); letter-spacing: 0.5px; }
+        button:hover { background-color: #254b71; }
+        button:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.18); }
+        .btn-red { background-color: var(--red); } .btn-red:hover { background-color: #a4402d; }
+        .btn-green { background-color: var(--green); } .btn-green:hover { background-color: #33724a; }
+        .btn-orange { background-color: #d98e2b; } .btn-orange:hover { background-color: #bf7a1f; }
+
+        /* 한지 질감 배경 */
+        .screen[id^="t-"]:not(#t-intermission):not(#t-final), #s-login, #s-role-draw, #s-question {
+            background-color: var(--paper) !important;
+            background-image: radial-gradient(rgba(120,90,40,0.07) 1px, transparent 1.2px), radial-gradient(rgba(120,90,40,0.05) 1px, transparent 1.2px) !important;
+            background-size: 22px 22px, 13px 13px !important; background-position: 0 0, 7px 9px !important;
+        }
+        /* 어두운 화면(신분별 퀴즈 안내, 최종 결과): 남색 밤하늘 */
+        #t-intermission, #t-final { background: radial-gradient(circle at 50% 25%, #34466a 0%, #1d2740 70%) !important; }
+
+        /* 상단 단청 띠 */
+        .screen[id^="t-"]::before, #screen-init::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 10px;
+            background: repeating-linear-gradient(90deg, var(--red) 0 36px, #f7f1e3 36px 40px, var(--blue) 40px 76px, #f7f1e3 76px 80px, var(--yellow) 80px 116px, #f7f1e3 116px 120px, var(--green) 120px 156px, #f7f1e3 156px 160px);
+        }
+        .teacher-top-right { top: 24px; }
+        .teacher-top-right button { font-size: 18px; padding: 10px 18px; }
+
+        /* 교사 화면 제목: 먹색 + 오방색 밑줄 */
+        .screen[id^="t-"]:not(#t-intermission):not(#t-final):not(#t-debriefing) > h1 { color: var(--ink) !important; font-size: 5.2vh !important; }
+        .screen[id^="t-"] > h1::after { content: ''; display: block; width: 90px; height: 5px; margin: 12px auto 0; border-radius: 3px; background: linear-gradient(90deg, var(--red), var(--yellow), var(--blue)); }
+
+        /* 카드/패널 */
+        .big-question, .option-box, .status-col, #t-player-list, #t-reveal-content { border-radius: 18px; box-shadow: 0 6px 18px rgba(80,60,20,0.10) !important; }
+        .big-question, .option-box { border-top: 2px solid var(--line); border-right: 2px solid var(--line); border-bottom: 2px solid var(--line); }
+        .status-col { border: 2px solid var(--line); }
+        .status-col h3 { font-size: 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; border-bottom-color: var(--line); }
+        .status-col h3 small { font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: #8d7b62; font-weight: 700; }
+        .col-ava { width: 56px; height: 56px; border: 3px solid white; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+        .player-tag { background: white; border: 2px solid var(--line); color: var(--ink); font-size: 19px; }
+        #t-player-list .player-tag { background: #fff8e6; border-color: #f0d9a0; animation: pop-in .35s ease-out both; }
+        .option-box { font-size: 3.4vh; }
+        .stat-box { box-shadow: 0 3px 8px rgba(0,0,0,0.06); }
+
+        /* 순위표 */
+        .rank-tag { display: inline-flex; align-items: center; gap: 10px; background: white; border: 3px solid var(--line); border-radius: 999px; padding: 6px 18px 6px 6px; font-family: 'Jua', sans-serif; font-size: 24px; color: var(--ink); box-shadow: 0 4px 10px rgba(80,60,20,0.10); animation: pop-in .4s ease-out both; }
+        .rank-tag img { width: 48px; height: 48px; }
+        .rank-tag.champ { background: linear-gradient(135deg, #fff6d6, #ffe08a); border-color: #e0a526; font-size: 28px; }
+        .rank-tag.champ img { width: 60px; height: 60px; }
+        .rank-tag .who { font-size: 0.75em; color: #8d7b62; }
+
+        /* 최종 결과 */
+        #t-final .status-col { min-height: 0; text-align: center; padding-top: 10px; }
+        .final-img { height: 22vh; max-height: 200px; width: auto; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.2)); }
+        #t-final .status-col h2 { color: var(--ink); font-family: 'Jua', sans-serif; font-size: 30px !important; }
+
+        #t-reveal { padding-bottom: 110px; }
+
+        /* 방 번호 */
+        .room-big { font-family: 'Jua', sans-serif; font-size: 30px; color: var(--ink); background: white; border: 3px solid var(--yellow); border-radius: 16px; padding: 6px 22px; margin: 4px 0; box-shadow: 0 4px 10px rgba(80,60,20,0.10); }
+        .room-big .room-code-text { font-size: 44px; color: var(--red); letter-spacing: 6px; margin-left: 6px; }
+        .room-chip { display: inline-flex; align-items: center; gap: 6px; font-family: 'Jua', sans-serif; font-size: 18px; color: var(--ink); background: white; border: 2px solid var(--yellow); border-radius: 12px; padding: 0 14px; box-shadow: 0 4px 0 rgba(0,0,0,0.10); }
+        .room-chip b { font-weight: normal; color: var(--red); font-size: 24px; letter-spacing: 2px; }
+
+        /* 처리 중 / 알림 / 연결 끊김 */
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .spinner { display: inline-block; width: 18px; height: 18px; border: 3px solid rgba(255,255,255,0.4); border-top-color: white; border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; }
+        #busy-toast { position: fixed; top: 22px; left: 50%; transform: translateX(-50%); z-index: 10000; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; background: rgba(59,42,30,0.92); color: white; font-family: 'Jua', sans-serif; font-size: 22px; padding: 12px 24px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+        #busy-toast .busy-slow { font-size: 17px; color: #ffe08a; }
+        body.teacher-busy .teacher-bottom-right, body.teacher-busy .teacher-top-right button { opacity: 0.55; pointer-events: none; }
+        #notice-toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); z-index: 10000; max-width: 80%; background: #fff3c4; color: #7a4f00; border: 2px solid var(--yellow); font-size: 20px; font-weight: 700; padding: 12px 22px; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,0.15); }
+        #net-warn { position: fixed; bottom: 18px; left: 18px; z-index: 10001; background: var(--red); color: white; font-family: 'Jua', sans-serif; font-size: 20px; padding: 10px 18px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); animation: pop-in .3s ease-out both; }
+        #s-answer-status { margin: -6px 0 10px; font-family: 'Jua', sans-serif; font-size: 22px; padding: 10px 20px; border-radius: 999px; }
+        #s-answer-status.ans-sending { background: #8d7b62; color: white; }
+        #s-answer-status.ans-done { background: #e6f4e9; color: #2f7a4a; border: 2px solid #3f8a5a; }
+
+        /* 작성자 표기 */
+        .credit { position: absolute; top: 22px; left: 20px; z-index: 100; font-size: 16px; color: #6d5a44; background: rgba(255,255,255,0.8); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); }
+        @media (max-width: 700px) { .credit { font-size: 12px; left: 10px; } }
+    </style>
+</head>
+<body>
+
+    <!-- QR 모달창 -->
+    <div id="qr-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeQRModal()">✖</button>
+            <h2 style="margin-top: 0; color: #2c3e50; font-size: 30px;">📱 학생 접속 QR코드</h2>
+            <img id="modal-qr-img" src="" alt="QR Code" style="width: 250px; height: 250px; border: 5px solid #bdc3c7; border-radius: 15px; margin: 15px 0;">
+            <div class="room-big" style="margin: 0 0 10px;">방 번호 <span class="room-code-text"></span></div>
+            <p style="font-size: 20px; color: #555; margin-bottom: 0;">태블릿 카메라로 스캔하거나,<br>접속 후 방 번호를 입력하세요!</p>
+        </div>
+    </div>
+
+    <div id="busy-toast" class="hidden"><span class="spinner"></span><span class="busy-label">처리 중...</span><span class="busy-slow hidden">와이파이가 느려요. 잠시만 기다려 주세요!</span></div>
+    <div id="notice-toast" class="hidden"></div>
+    <div id="net-warn" class="hidden">📡 인터넷 연결이 끊겼어요 · 와이파이를 확인해 주세요</div>
+
+    <div id="persistent-badge" class="student-top-left-badge hidden">
+        <img id="badge-img" src="" alt="신분">
+        <span id="badge-text">신분 대기중</span>
+    </div>
+
+    <div id="app">
+        <!-- 초기 선택 화면 -->
+        <div id="screen-init" class="screen" style="background: radial-gradient(circle at 50% 30%, #fffbea 0%, #fff3c4 55%, #f6dc9a 100%);">
+            <div id="credit-init" class="credit">작성자: 과학교육과 jxxngus@gmail.com</div>
+            <h2 class="init-sub">진현쌤과 함께하는</h2>
+            <h1 class="init-title" onclick="checkSecretTeacher()">조선시대 인생극장</h1>
+            <div class="init-chars">
+                <img src="./images/yangban.webp" alt="양반">
+                <img src="./images/jungin.webp" alt="중인">
+                <img src="./images/sangmin.webp" alt="상민">
+                <img src="./images/cheonmin.webp" alt="천민">
+            </div>
+            <p class="init-desc">나는 어떤 신분으로 살아가게 될까?</p>
+            <button class="btn-green" onclick="initStudent()" style="font-size: clamp(26px, 6vw, 40px); padding: 20px 50px; margin-top: 10px;">📱 학생 참가하기</button>
+            <button id="btn-teacher-init" class="btn-orange hidden" onclick="initTeacher()" style="font-size: 30px; padding: 20px 40px; margin-top: 15px;">👨‍🏫 교사용 방 만들기</button>
+        </div>
+
+        <!-- 교사용 화면 1: 로비 -->
+        <div id="t-lobby" class="screen hidden" style="background-color: #fdf6e3;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <div class="credit">작성자: 과학교육과 jxxngus@gmail.com</div>
+            <h1 style="font-size: 4.5vh; margin-bottom: 10px;">조선시대 인생극장 접속 현황</h1>
+            <p style="font-size: 22px; margin-top: 0;">학생들은 태블릿으로 QR코드를 찍거나, 사이트에 들어와 방 번호를 입력하세요!</p>
+            <img id="qr-img" src="" alt="QR Code" style="width: 220px; height: 220px; border: 8px solid white; border-radius: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin: 10px;">
+            <div class="room-big">방 번호 <span class="room-code-text"></span></div>
+            <h2 id="t-player-count" style="color: #d35400; margin: 10px 0; font-size: 28px;">현재 접속자: 0명</h2>
+            <div id="t-player-list" style="width: 85%; max-width: 900px; height: 160px; overflow-y: auto; background: white; padding: 15px; border-radius: 15px; border: 3px solid #f39c12; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 10px; box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);"></div>
+            <button class="teacher-bottom-right btn-green" onclick="act(() => setGameState('role_draw'))" style="font-size: 24px; padding: 18px 35px;">학생 접속 완료! 신분 뽑기 시작</button>
+        </div>
+
+        <!-- 교사용 화면 2: 신분 배정 현황 -->
+        <div id="t-roles" class="screen hidden" style="background-color: #e8f4f8;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <h1 style="font-size: 4.5vh; color: #2980b9; margin-bottom: 5px;">신분 배정 현황</h1>
+            <p style="margin-top: 0; font-size: 20px; color: #555;">학생들이 버튼을 누르면 실시간으로 신분이 배정됩니다!</p>
+            <div class="status-board">
+                <div class="status-col" style="background-color: #ecf0f1;"><h3><span style="font-size:44px; line-height:56px;">❔</span>미선정<small>아직 안 뽑음</small></h3><div id="list-none"></div></div>
+                <div class="status-col" style="background-color: #f9ebea;"><h3><img class="avatar col-ava" src="./images/yangban-face.webp" alt="">양반<small>900점 이상</small></h3><div id="list-yangban"></div></div>
+                <div class="status-col" style="background-color: #eaf2f8;"><h3><img class="avatar col-ava" src="./images/jungin-face.webp" alt="">중인<small>600~899점</small></h3><div id="list-jungin"></div></div>
+                <div class="status-col" style="background-color: #fef9e7;"><h3><img class="avatar col-ava" src="./images/sangmin-face.webp" alt="">상민<small>300~599점</small></h3><div id="list-sangmin"></div></div>
+                <div class="status-col" style="background-color: #eaeded;"><h3><img class="avatar col-ava" src="./images/cheonmin-face.webp" alt="">천민<small>300점 미만</small></h3><div id="list-cheonmin"></div></div>
+            </div>
+            <button class="teacher-bottom-right btn-orange" onclick="act(goToRuleIntro)" style="font-size: 24px; padding: 18px 35px;">모두 뽑았다면? 규칙 안내로!</button>
+        </div>
+
+        <!-- 교사용 화면 2-2: 게임 규칙 안내 -->
+        <div id="t-rule-intro" class="screen hidden" style="background-color: #fffaf0;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <h1 style="font-size: 4.5vh; color: #d35400; margin-bottom: 10px;">📜 조선시대 신분 및 감점 규칙 안내 📜</h1>
+            <p style="font-size: 24px; color: #444; margin-bottom: 25px;">문제를 틀렸을 때, 자신의 신분이 높을수록 감점이 훨씬 큽니다!</p>
+            <div style="display: flex; gap: 20px; width: 90%; max-width: 1000px; justify-content: center; margin-bottom: 30px;">
+                <div style="flex: 1; background: #f9ebea; padding: 20px; border-radius: 15px; border: 3px solid #e74c3c; text-align: center;">
+                    <img src="./images/yangban.webp" alt="" style="height: 18vh; max-height: 170px; width: auto; margin-bottom: 6px; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.15));">
+                    <h3 style="color: #c0392b; margin: 5px 0; font-size: 26px;">👑 양반<br><span style="font-size: 17px; opacity: .8;">900점 이상</span></h3>
+                    <p style="font-weight: bold; font-size: 18px; color: #c0392b;">오답 감점: -200점</p>
+                </div>
+                <div style="flex: 1; background: #eaf2f8; padding: 20px; border-radius: 15px; border: 3px solid #3498db; text-align: center;">
+                    <img src="./images/jungin.webp" alt="" style="height: 18vh; max-height: 170px; width: auto; margin-bottom: 6px; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.15));">
+                    <h3 style="color: #2980b9; margin: 5px 0; font-size: 26px;">🎩 중인<br><span style="font-size: 17px; opacity: .8;">600~899점</span></h3>
+                    <p style="font-weight: bold; font-size: 18px; color: #2980b9;">오답 감점: -150점</p>
+                </div>
+                <div style="flex: 1; background: #fef9e7; padding: 20px; border-radius: 15px; border: 3px solid #f1c40f; text-align: center;">
+                    <img src="./images/sangmin.webp" alt="" style="height: 18vh; max-height: 170px; width: auto; margin-bottom: 6px; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.15));">
+                    <h3 style="color: #d68910; margin: 5px 0; font-size: 26px;">🧢 상민<br><span style="font-size: 17px; opacity: .8;">300~599점</span></h3>
+                    <p style="font-weight: bold; font-size: 18px; color: #d68910;">오답 감점: -100점</p>
+                </div>
+                <div style="flex: 1; background: #eaeded; padding: 20px; border-radius: 15px; border: 3px solid #7f8c8d; text-align: center;">
+                    <img src="./images/cheonmin.webp" alt="" style="height: 18vh; max-height: 170px; width: auto; margin-bottom: 6px; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.15));">
+                    <h3 style="color: #555; margin: 5px 0; font-size: 26px;">🌾 천민<br><span style="font-size: 17px; opacity: .8;">300점 미만</span></h3>
+                    <p style="font-weight: bold; font-size: 18px; color: #555;">오답 감점: 0점 (감점 없음)</p>
+                </div>
+            </div>
+            <button class="teacher-bottom-right btn-green" onclick="act(startQuizFromTeacher, '문제 보내는 중...')" style="font-size: 24px; padding: 18px 35px;">준비 완료! 1번 문제 시작!</button>
+        </div>
+
+        <!-- 교사용 화면 3: 퀴즈 안내 -->
+        <div id="t-intermission" class="screen hidden" style="background-color: #2c3e50;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <h1 style="font-size: 7vh; color: #f1c40f;">🚨 지금부터 신분별 퀴즈! 🚨</h1>
+            <p style="font-size: 3.8vh; color: white;">자신의 현재 신분을 잘 확인하고,<br>그 신분에 맞는 정답을 골라주세요!</p>
+            <button class="teacher-bottom-right btn-green" onclick="act(startRoleQuizFromTeacher, '문제 보내는 중...')" style="font-size: 24px; padding: 18px 35px;">신분별 퀴즈 시작!</button>
+        </div>
+
+        <!-- 교사용 화면 4: 문제 풀이 -->
+        <div id="t-question" class="screen hidden" style="background-color: #fff4e6; padding-bottom: 90px;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <div style="position: absolute; top: 20px; left: 30px; background: white; padding: 15px 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: left; border: 2px solid #e74c3c;">
+                <div style="font-size: 20px; font-weight: bold; color: #e74c3c; margin-bottom: 5px;">
+                    📝 응답 현황: <span id="t-answer-count">0</span>명 제출 완료
+                </div>
+                <div id="t-answer-status-list" style="display: flex; flex-wrap: wrap; gap: 6px; max-width: 450px; max-height: 80px; overflow-y: auto;"></div>
+            </div>
+            <h2 id="t-q-num" style="color: #d35400; font-size: 3.2vh; margin:0;"></h2>
+            <div id="t-q-text" class="big-question"></div>
+            <div class="options-grid">
+                <div class="option-box" id="t-opt-box-a" style="border-left-color: #e74c3c;"><span id="t-opt-a"></span></div>
+                <div class="option-box" id="t-opt-box-b" style="border-left-color: #3498db;"><span id="t-opt-b"></span></div>
+                <div class="option-box" id="t-opt-box-c" style="border-left-color: #f1c40f;"><span id="t-opt-c"></span></div>
+                <div class="option-box" id="t-opt-box-d" style="border-left-color: #2ecc71;"><span id="t-opt-d"></span></div>
+            </div>
+            <button id="btn-close-answers" class="teacher-bottom-right btn-red" onclick="act(closeAnswers, '채점 중...')" style="font-size: 24px; padding: 18px 35px;">정답 마감</button>
+        </div>
+
+        <!-- 교사용 화면 5: 정답 공개 -->
+        <div id="t-reveal" class="screen hidden" style="background-color: #e8f8f5;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <h1 style="font-size: 6vh; margin: 10px 0;">정답 공개</h1>
+            
+            <!-- 학생 응답 통계 영역 추가 -->
+            <div id="t-reveal-stats" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px; width: 90%;"></div>
+            
+            <div id="t-reveal-content" class="big-question" style="background-color: #e6f4e9; border: 4px solid #3f8a5a; font-size: 4.6vh; text-align: left; padding: 28px 44px; line-height: 1.45; margin-bottom: 0;"></div>
+            <button class="teacher-bottom-right btn-green" onclick="act(proceedAfterReveal)" style="font-size: 28px; padding: 20px 40px;">다음 (순위표)</button>
+        </div>
+
+        <!-- 교사용 화면 6: 순위표 -->
+        <div id="t-leaderboard" class="screen hidden" style="background-color: #fdf6e3;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <h1 style="font-size: 5vh; color: #8e44ad;">👑 현재 양반 명단 및 신분별 1위</h1>
+            <div id="t-leader-list" style="width: 85%; max-width: 1100px; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: 24px; margin-bottom: 20px;"></div>
+            <button id="btn-next-q" class="teacher-bottom-right btn-orange" onclick="act(nextQuestion, '다음 문제 준비 중...')" style="font-size: 24px; padding: 18px 35px;">다음 문제로</button>
+            <button id="btn-final-res" class="teacher-bottom-right btn-red hidden" onclick="act(() => setGameState('debriefing'))" style="font-size: 24px; padding: 18px 35px;">마무리 정리하기</button>
+        </div>
+
+        <!-- 교사용 화면 6.5: 유교 질서 디브리핑 -->
+        <div id="t-debriefing" class="screen hidden" style="background-color: #fef9e7;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <h1 style="font-size: 6vh; color: #d35400; margin-bottom: 20px;">잠깐! 🛑</h1>
+            <div class="big-question" style="text-align: center; padding: 50px; border: 5px solid #f39c12;">
+                <p style="font-size: 3.8vh; margin: 0 0 25px 0; color: #2c3e50;">신분별 다른 조건들이 있었죠?</p>
+                <p style="font-size: 4.5vh; font-weight: bold; color: #c0392b; margin: 0; line-height: 1.5;">"조선 사회에도 각 신분별<br>엄격한 유교 질서가 있었어요."</p>
+            </div>
+            <div class="init-chars" style="margin-top: 5px;">
+                <img src="./images/yangban.webp" alt="양반"><img src="./images/jungin.webp" alt="중인"><img src="./images/sangmin.webp" alt="상민"><img src="./images/cheonmin.webp" alt="천민">
+            </div>
+            <button class="teacher-bottom-right btn-green" onclick="act(() => setGameState('final'))" style="font-size: 24px; padding: 18px 35px;">최종 결과(1등) 확인하기</button>
+        </div>
+
+        <!-- 교사용 화면 7: 최종 결과 -->
+        <div id="t-final" class="screen hidden" style="background-color: #2c3e50; color: white;">
+            <div class="teacher-top-right">
+                <button class="btn-orange" onclick="openQRModal()">📱 QR코드</button>
+                <button class="btn-red" onclick="act(resetGame, '초기화 중...')">전체 초기화</button>
+            </div>
+            <h1 style="font-size: 6vh; color: #f1c40f;">🏆 조선시대 인생극장 최종 결과 🏆</h1>
+            <div class="status-board" style="color: black;">
+                <div class="status-col" style="background-color: #f9ebea;"><img class="final-img pop-in" src="./images/yangban.webp" alt=""><h3>🥇 양반 1등</h3><h2 id="top-yangban" style="font-size: 24px; line-height: 1.4;"></h2></div>
+                <div class="status-col" style="background-color: #eaf2f8;"><img class="final-img pop-in" src="./images/jungin.webp" alt=""><h3>🥈 중인 1등</h3><h2 id="top-jungin" style="font-size: 24px; line-height: 1.4;"></h2></div>
+                <div class="status-col" style="background-color: #fef9e7;"><img class="final-img pop-in" src="./images/sangmin.webp" alt=""><h3>🥉 상민 1등</h3><h2 id="top-sangmin" style="font-size: 24px; line-height: 1.4;"></h2></div>
+                <div class="status-col" style="background-color: #eaeded;"><img class="final-img pop-in" src="./images/cheonmin.webp" alt=""><h3>🏅 천민 1등</h3><h2 id="top-cheonmin" style="font-size: 24px; line-height: 1.4;"></h2></div>
+            </div>
+            <button class="teacher-bottom-right btn-red" onclick="act(endClass)" style="font-size: 24px; padding: 18px 35px;">수업 끝! (방 닫기)</button>
+        </div>
+
+        <!-- 학생용 화면 -->
+        <div id="s-login" class="screen hidden">
+            <div id="room-input-wrap">
+                <h2 style="font-size: 3.5vh; color: #2c3e50; margin-bottom: 10px;">선생님 화면의 방 번호 4자리</h2>
+                <input type="tel" id="room-input" class="input-box" placeholder="예: 1234" maxlength="4" inputmode="numeric" style="letter-spacing: 8px; font-family: 'Jua', sans-serif;">
+            </div>
+            <div id="room-joined-label" class="hidden" style="font-family: 'Jua', sans-serif; font-size: 22px; color: #8d6e63; margin-bottom: 10px;">방 번호 <b id="room-joined-code"></b></div>
+            <h2 style="font-size: 3.5vh; color: #2c3e50;">자신의 닉네임을 적어주세요</h2>
+            <input type="text" id="nickname" class="input-box" placeholder="닉네임 입력" maxlength="10">
+            <button class="btn-green" onclick="joinGame()" style="font-size: 26px; padding: 18px 40px;">입장하기</button>
+        </div>
+
+        <div id="s-role-draw" class="screen hidden">
+            <h2 id="s-role-msg" style="font-size: 3.5vh; color: #2c3e50; padding: 0 20px;">선생님이 시작할 때까지 기다려주세요!</h2>
+            <button id="btn-draw-role" class="btn-orange hidden" style="font-size: 3.5vh; padding: 25px 40px;" onclick="drawRole()">내 신분 뽑기!</button>
+        </div>
+
+        <div id="s-top-bar" class="hidden" style="width: 100%; display: flex; flex-direction: column; align-items: center; padding-top: 15px;">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 10px;">
+                <img id="top-bar-role-img" class="avatar" src="./images/cheonmin-face.webp" style="width: 52px; height: 52px; border: 2px solid #3498db; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <h3 id="s-current-role" style="margin: 0; font-size: 26px; color: #2c3e50; font-weight: bold;"></h3>
+            </div>
+            <div class="score-container">
+                <div class="score-fill" id="s-score-fill"></div>
+                <div class="score-marker" style="left: 25%;"></div><div class="score-label" style="left: 25%;">상민(300)</div>
+                <div class="score-marker" style="left: 50%;"></div><div class="score-label" style="left: 50%;">중인(600)</div>
+                <div class="score-marker" style="left: 75%;"></div><div class="score-label" style="left: 75%;">양반(900)</div>
+                <div class="my-score-pin" id="s-score-pin">0점</div>
+            </div>
+        </div>
+
+        <div id="s-question" class="screen hidden" style="justify-content: flex-start; padding-top: 10px;">
+            <h2 style="font-size: 3vh; margin: 15px 0; color: #2c3e50;">정답을 선택하세요!</h2>
+            <div id="s-question-text" style="font-size: 3vh; font-weight: bold; margin-bottom: 20px; width: 90%; max-width: 600px; text-align: left; background: white; padding: 25px; border-radius: 15px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); line-height: 1.4;"></div>
+            <div id="s-answer-status" class="hidden"></div>
+            <div id="s-options-container" style="display: flex; flex-direction: column; width: 100%; align-items: center;"></div>
+        </div>
+
+        <div id="s-waiting" class="screen hidden">
+            <h1 id="s-wait-text" style="font-size: 4vh; word-break: keep-all; padding: 20px; color: #2c3e50; line-height: 1.4;"></h1>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    
+    <script>
+        // 교사 모드 분기
+        if(window.location.search.includes('student=true')) {
+            let tBtn = document.getElementById('btn-teacher-init');
+            if(tBtn) tBtn.classList.add('hidden');
+            let credit = document.getElementById('credit-init');
+            if(credit) credit.classList.add('hidden'); // 학생용 QR 접속 화면에서는 숨김
+        } else {
+            let tBtn = document.getElementById('btn-teacher-init');
+            if(tBtn) tBtn.classList.remove('hidden');
+        }
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCTOY8-r1OlTmqU1cRP3onz_4fWB5BV2dw",
+            authDomain: "history-game-8b939.firebaseapp.com",
+            databaseURL: "https://history-game-8b939-default-rtdb.firebaseio.com",
+            projectId: "history-game-8b939",
+            storageBucket: "history-game-8b939.firebasestorage.app",
+            messagingSenderId: "966244822501",
+            appId: "1:966244822501:web:4ee2e695b5f8d34bf7d30c"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        /* ===== 방 번호: 선생님마다 rooms/{방번호} 아래에 따로 저장 ===== */
+        const urlParams = new URLSearchParams(window.location.search);
+        let roomCode = (urlParams.get('room') || '').replace(/[^0-9]/g, '').slice(0, 4);
+        function R(path) { return db.ref('rooms/' + roomCode + (path ? '/' + path : '')); }
+
+        // 이 기기(교사)가 만든 방인지 확인하는 비밀 표식
+        let ownerToken = localStorage.getItem('joseon_owner');
+        if(!ownerToken) { ownerToken = 'o' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10); localStorage.setItem('joseon_owner', ownerToken); }
+
+        function randomCode() { return String(Math.floor(1000 + Math.random() * 9000)); }
+
+        // 빈 방 번호를 찾아서 내 방으로 등록 (다른 선생님 방과 겹치지 않게)
+        async function claimRoom(preferred) {
+            const tryCode = async (code) => {
+                const res = await db.ref('rooms/' + code + '/meta').transaction(cur => {
+                    if(cur === null || cur.owner === ownerToken) return { owner: ownerToken, createdAt: Date.now() };
+                    return; // 다른 선생님이 쓰는 방 → 포기
+                });
+                return res.committed ? code : null;
+            };
+            if(preferred) { const ok = await tryCode(preferred); if(ok) return ok; }
+            for(let i = 0; i < 20; i++) { const ok = await tryCode(randomCode()); if(ok) return ok; }
+            throw new Error('빈 방 번호를 찾지 못했습니다');
+        }
+
+        function showRoomCode() {
+            document.querySelectorAll('.room-code-text').forEach(el => el.innerText = roomCode);
+            document.querySelectorAll('.teacher-top-right').forEach(box => {
+                if(box.querySelector('.room-chip')) return;
+                const chip = document.createElement('span');
+                chip.className = 'room-chip';
+                chip.innerHTML = `방 번호 <b>${roomCode}</b>`;
+                box.prepend(chip);
+            });
+        }
+
+        // QR 모달창
+        function openQRModal() { document.getElementById('qr-modal').classList.remove('hidden'); }
+        function closeQRModal() { document.getElementById('qr-modal').classList.add('hidden'); }
+
+        let titleClickCount = 0;
+        function checkSecretTeacher() {
+            titleClickCount++;
+            if(titleClickCount >= 3) {
+                let tBtn = document.getElementById('btn-teacher-init');
+                if(tBtn) tBtn.classList.remove('hidden');
+                alert("👨‍🏫 교사 모드가 활성화되었습니다!");
+            }
+        }
+
+        const questions = [
+            { type: 'common', q: "1. 조선시대 백성이 유교의 가르침을 배우고 잘 실천할 수 있도록 모범적인 일을 담은 책은 무엇일까요?", opts: {A:"사강행실도", B:"고려사", C:"삼강행실도", D:"경국대전"}, ans: {default:"C"} },
+            { type: 'common', q: "2. 다음 중 삼강행실도에 들어가지 않은 일은 무엇일까요?", opts: {A:"부모에 대한 효를 잘 지킨 이야기", B:"부모의 장례를 잘 치른 이야기", C:"유교 질서를 잘 지킨 신하의 이야기", D:"땅과 집을 사면 관청에 보고해야하는 이야기"}, ans: {default:"D"} },
+            { type: 'common', q: "3. 조선시대 유교를 중심으로 나라를 다스리려고 만든 법전은 무엇일까요?", opts: {A:"헌법", B:"경국대전", C:"대전", D:"전국체전"}, ans: {default:"B"} },
+            { type: 'common', q: "4. 조선시대 백성의 집안 행사에 존재했던 성인식, 혼인, 장례, 제사의 유교 예절은 무엇일까요?", opts: {A:"관혼상제", B:"옥황상제", C:"경국대전", D:"속대전"}, ans: {default:"A"} },
+            { type: 'common', q: "5. 다음 중 고려, 조선 전기에 비해 낮아진 조선 후기 여성의 모습이 아닌 것은?", opts: {A:"어렸을 때는 아버지, 결혼 후엔 남편을 따랐습니다.", B:"배움의 기회가 적고, 사회 활동이 적었습니다.", C:"늙은 후에는 아들의 뜻을 따랐습니다.", D:"뛰어난 여성은 높은 관리가 되기도 했습니다."}, ans: {default:"D"} },
+            
+            { type: 'role', q: "6. [신분별 퀴즈] 나는 주로 어떤 일을 하나요?", opts: {A:"공부를 하거나 나랏일을 해요.", B:"허드렛일이나 물건을 만들어요.", C:"농사를 짓거나 물건을 팔아요.", D:"의학, 법률 등 전문적인 일을 해요."}, ans: {'양반':"A", '천민':"B", '상민':"C", '중인':"D"} },
+            { type: 'role', q: "7. [OX 퀴즈] '나는 주인에 속해 사고 팔려요' 나에 대한 설명인가요?", opts: {A:"O (맞다)", B:"X (아니다)"}, ans: {'천민':"A", '양반':"B", '상민':"B", '중인':"B"} },
+            { type: 'role', q: "8. [OX 퀴즈] '나는 세금과 군대를 담당했어요.' 나에 대한 설명인가요?", opts: {A:"O (맞다)", B:"X (아니다)"}, ans: {'상민':"A", '양반':"B", '천민':"B", '중인':"B"} },
+            { type: 'role', q: "9. [OX 퀴즈] '나는 높은 관리 옆에서 통역을 도와요.' 나에 대한 설명인가요?", opts: {A:"O (맞다)", B:"X (아니다)"}, ans: {'중인':"A", '양반':"B", '상민':"B", '천민':"B"} },
+            { type: 'role', q: "10. [OX 퀴즈] '나는 비가 와도 비를 피하지 않고 비단옷을 입은 채 질서 있게 다녀요.' 나에 대한 설명인가요?", opts: {A:"O (맞다)", B:"X (아니다)"}, ans: {'양반':"A", '중인':"B", '상민':"B", '천민':"B"} }
+        ];
+
+        let myUid = localStorage.getItem('joseon_uid');
+        if(!myUid) {
+            myUid = "user_" + Date.now() + Math.floor(Math.random()*1000);
+            localStorage.setItem('joseon_uid', myUid);
+        }
+
+        let amITeacher = false;
+        let globalState = "lobby"; 
+        let globalQ = 0;
+        let localScore = 0;
+
+        function getRoleStr(score) {
+            if(score < 300) return "천민";
+            if(score < 600) return "상민";
+            if(score < 900) return "중인";
+            return "양반";
+        }
+
+        const ROLE_FILE = { '양반': 'yangban', '중인': 'jungin', '상민': 'sangmin', '천민': 'cheonmin' };
+        const ROLE_COLOR = { '양반': '#c0392b', '중인': '#2471a3', '상민': '#d68910', '천민': '#6d6d6d' };
+
+        // 동그란 얼굴 아이콘용
+        function getRoleImgPath(role) {
+            return `./images/${ROLE_FILE[role] || 'cheonmin'}-face.webp`;
+        }
+        // 전신 그림용
+        function getRoleFullPath(role) {
+            return `./images/${ROLE_FILE[role] || 'cheonmin'}.webp`;
+        }
+
+        // 신분 캐릭터 카드 (전신 그림 + 신분 이름). size는 그림 높이
+        function getRoleImgHtml(role, size = '100px', withName = false, anim = false) {
+            const h = `calc(${size} * 2)`;
+            return `<span class="char-card${anim ? ' pop-in' : ''}" style="--h: min(${h}, 30vh); --role-color: ${ROLE_COLOR[role] || '#7f8c8d'};">` +
+                   `<img src="${getRoleFullPath(role)}" alt="${role}">` +
+                   (withName ? `<span class="role-name">${role}</span>` : '') + `</span>`;
+        }
+
+        // 신분 뽑기 애니메이션이 끊기지 않도록 그림 미리 불러오기
+        Object.keys(ROLE_FILE).forEach(r => { new Image().src = getRoleFullPath(r); new Image().src = getRoleImgPath(r); });
+
+        function escapeHtml(text) {
+            const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+            return String(text ?? '').replace(/[&<>"']/g, function(m) { return map[m]; });
+        }
+
+        function hideAllScreens() {
+            document.querySelectorAll('.screen').forEach(el => el.classList.add('hidden'));
+            document.getElementById('s-top-bar').classList.add('hidden');
+            document.getElementById('persistent-badge').classList.add('hidden');
+        }
+
+        /* ===== 교사 버튼 중복 클릭 방지 =====
+           - 처리 중에는 다른 진행 버튼이 눌리지 않음
+           - 화면이 바뀐 직후 0.8초 동안은 클릭 무시 (같은 자리에 있는 다음 화면 버튼이 연달아 눌리는 것 방지)
+           - 3초 넘게 걸리면 '와이파이가 느려요' 안내 */
+        let teacherBusy = false, clickBlockedUntil = 0;
+        async function act(fn, label = '처리 중...') {
+            if(teacherBusy || Date.now() < clickBlockedUntil) return;
+            teacherBusy = true;
+            document.body.classList.add('teacher-busy');
+            const toast = document.getElementById('busy-toast');
+            toast.querySelector('.busy-label').innerText = label;
+            toast.querySelector('.busy-slow').classList.add('hidden');
+            toast.classList.remove('hidden');
+            const slowTimer = setTimeout(() => toast.querySelector('.busy-slow').classList.remove('hidden'), 3000);
+            let timedOut = false;
+            try {
+                await Promise.race([
+                    Promise.resolve().then(fn),
+                    new Promise(res => setTimeout(() => { timedOut = true; res(); }, 12000))
+                ]);
+                if(timedOut) showNotice('📡 인터넷이 많이 느려요. 학생 화면에 늦게 반영될 수 있어요. (다시 누르지 않아도 연결되면 자동 반영돼요)');
+            } catch(e) {
+                console.error(e);
+                showNotice('⚠️ 처리하지 못했어요. 와이파이를 확인하고 다시 눌러 주세요.');
+            } finally {
+                clearTimeout(slowTimer);
+                toast.classList.add('hidden');
+                document.body.classList.remove('teacher-busy');
+                teacherBusy = false;
+                clickBlockedUntil = Date.now() + 800;
+            }
+        }
+
+        function showNotice(msg) {
+            const n = document.getElementById('notice-toast');
+            n.innerText = msg; n.classList.remove('hidden');
+            clearTimeout(showNotice._t); showNotice._t = setTimeout(() => n.classList.add('hidden'), 6000);
+        }
+
+        /* ===== 인터넷 연결 상태 표시 (교사·학생 공통) ===== */
+        (function watchConnection() {
+            let offTimer = null;
+            db.ref('.info/connected').on('value', snap => {
+                const el = document.getElementById('net-warn');
+                if(snap.val() === true) { clearTimeout(offTimer); offTimer = null; el.classList.add('hidden'); }
+                else if(!offTimer) { offTimer = setTimeout(() => el.classList.remove('hidden'), 2000); } // 잠깐 끊긴 건 무시
+            });
+        })();
+
+        /* 교사용 로직 */
+        async function initTeacher() {
+            amITeacher = true;
+            const btn = document.getElementById('btn-teacher-init');
+            btn.disabled = true; btn.innerText = '방 만드는 중...';
+            try {
+                roomCode = await claimRoom(localStorage.getItem('joseon_teacher_room'));
+            } catch(e) {
+                alert('방을 만들지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+                btn.disabled = false; btn.innerText = '👨‍🏫 교사용 방 만들기';
+                return;
+            }
+            localStorage.setItem('joseon_teacher_room', roomCode);
+            showRoomCode();
+
+            hideAllScreens();
+            document.getElementById('t-lobby').classList.remove('hidden');
+            
+            const joinUrl = window.location.href.split('?')[0] + "?student=true&room=" + roomCode;
+            const qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(joinUrl);
+            
+            document.getElementById('qr-img').src = qrUrl; 
+            document.getElementById('modal-qr-img').src = qrUrl;
+
+            R('players').off();
+            R('players').on('value', snap => {
+                const players = snap.val() || {};
+                let count = 0;
+                let ansCount = 0;
+                
+                let listArr = [], answerStatusArr = [];
+                let noneArr = [], yangbanArr = [], junginArr = [], sangminArr = [], cheonminArr = [];
+
+                for(let uid in players) {
+                    count++;
+                    let p = players[uid];
+                    let safeName = escapeHtml(p.name);
+                    
+                    listArr.push(`<span class="player-tag">👤 ${safeName}</span>`);
+                    
+                    if(p.answer) {
+                        ansCount++;
+                        answerStatusArr.push(`<span style="background:#2ecc71; color:white; padding:4px 8px; border-radius:6px; font-size:14px; font-weight:bold;">✔ ${safeName}</span>`);
+                    } else {
+                        answerStatusArr.push(`<span style="background:#ecf0f1; color:#7f8c8d; padding:4px 8px; border-radius:6px; font-size:14px;">⏳ ${safeName}</span>`);
+                    }
+
+                    if(p.score === -1) {
+                        noneArr.push(`<span class="player-tag">👤 ${safeName}</span>`);
+                    } else {
+                        let role = getRoleStr(p.score);
+                        let rTag = `<span class="player-tag">${safeName} (${p.score}점)</span>`;
+                        if(role === '양반') yangbanArr.push(rTag);
+                        else if(role === '중인') junginArr.push(rTag);
+                        else if(role === '상민') sangminArr.push(rTag);
+                        else if(role === '천민') cheonminArr.push(rTag);
+                    }
+                }
+                
+                const listEl = document.getElementById('t-player-list');
+                if(count === 0) {
+                    listEl.innerHTML = `<span style="color: #95a5a6; font-size: 19px; margin-top: 40px;">아직 접속한 학생이 없습니다. QR코드를 스캔해 주세요!</span>`;
+                } else {
+                    listEl.innerHTML = listArr.join('');
+                }
+
+                document.getElementById('t-player-count').innerText = `현재 접속자: ${count}명`;
+                
+                let ansCountEl = document.getElementById('t-answer-count');
+                if(ansCountEl) ansCountEl.innerText = ansCount;
+                
+                let ansStatusEl = document.getElementById('t-answer-status-list');
+                if(ansStatusEl) ansStatusEl.innerHTML = answerStatusArr.join('');
+
+                let noneEl = document.getElementById('list-none');
+                if(noneEl) noneEl.innerHTML = noneArr.join('');
+                let yangbanEl = document.getElementById('list-yangban');
+                if(yangbanEl) yangbanEl.innerHTML = yangbanArr.join('');
+                let junginEl = document.getElementById('list-jungin');
+                if(junginEl) junginEl.innerHTML = junginArr.join('');
+                let sangminEl = document.getElementById('list-sangmin');
+                if(sangminEl) sangminEl.innerHTML = sangminArr.join('');
+                let cheonminEl = document.getElementById('list-cheonmin');
+                if(cheonminEl) cheonminEl.innerHTML = cheonminArr.join('');
+            });
+
+            // 교사 화면을 새로고침해도 진행 중이던 게임을 이어서 할 수 있게
+            R('gameState').once('value', snap => {
+                const gs = snap.val();
+                const inProgress = gs && gs.status && !['lobby', 'reset'].includes(gs.status);
+                if(inProgress && confirm("진행 중이던 게임이 있습니다. 이어서 진행할까요?\n(취소를 누르면 접속 대기실부터 새로 시작합니다)")) {
+                    resumeTeacher(gs);
+                } else {
+                    // 새로 시작: 이 방의 이전 학생 기록만 지우고 대기실로 (다른 선생님 방은 그대로)
+                    R('players').remove().then(() => R('gameState').set({ status: 'lobby', currentQ: 0 }));
+                }
+            });
+        }
+
+        function resumeTeacher(gs) {
+            globalQ = gs.currentQ || 0;
+            hideAllScreens();
+            switch(gs.status) {
+                case 'role_draw':    document.getElementById('t-roles').classList.remove('hidden'); break;
+                case 'rule_intro':   document.getElementById('t-rule-intro').classList.remove('hidden'); break;
+                case 'intermission': document.getElementById('t-intermission').classList.remove('hidden'); break;
+                case 'question':     showTeacherQuestion(globalQ); break;
+                case 'reveal':       proceedAfterReveal(); break; // 채점은 끝났으므로 순위표로
+                case 'leaderboard':  showLeaderboard(); break;
+                case 'debriefing':   document.getElementById('t-debriefing').classList.remove('hidden'); break;
+                case 'final':        calcFinalWinners(); break;
+                default:             document.getElementById('t-lobby').classList.remove('hidden');
+            }
+        }
+
+        function setGameState(state) {
+            const write = R('gameState').update({ status: state });
+            if(state === 'role_draw') {
+                hideAllScreens();
+                document.getElementById('t-roles').classList.remove('hidden');
+            } else if (state === 'rule_intro') {
+                hideAllScreens();
+                document.getElementById('t-rule-intro').classList.remove('hidden');
+            } else if (state === 'debriefing') {
+                hideAllScreens();
+                document.getElementById('t-debriefing').classList.remove('hidden');
+            } else if (state === 'final') {
+                calcFinalWinners();
+            }
+            return write;
+        }
+
+        function goToRuleIntro() { return setGameState('rule_intro'); }
+
+        function startQuizFromTeacher() {
+            globalQ = 0;
+            showTeacherQuestion(0);
+            return R('gameState').update({ status: 'question', currentQ: 0 });
+        }
+
+        function startRoleQuizFromTeacher() {
+            globalQ = 5;
+            showTeacherQuestion(5);
+            return R('gameState').update({ status: 'question', currentQ: 5 });
+        }
+
+        async function nextQuestion() {
+            const nextQ = globalQ + 1;
+            const snap = await R('players').once('value');
+            const updates = {};
+            snap.forEach(child => { updates[`players/${child.key}/answer`] = null; });
+            await R().update(updates);
+            globalQ = nextQ;
+            if(nextQ >= questions.length) {
+                await setGameState('debriefing');
+            } else if (nextQ === 5) {
+                hideAllScreens();
+                document.getElementById('t-intermission').classList.remove('hidden');
+                await R('gameState').update({ status: 'intermission', currentQ: nextQ });
+            } else {
+                showTeacherQuestion(nextQ);
+                await R('gameState').update({ status: 'question', currentQ: nextQ });
+            }
+        }
+
+        function showTeacherQuestion(qIndex) {
+            hideAllScreens();
+            let scr = document.getElementById('t-question');
+            scr.classList.remove('hidden');
+            
+            document.getElementById('btn-close-answers').classList.remove('hidden');
+            
+            let q = questions[qIndex];
+            document.getElementById('t-q-num').innerText = `${qIndex + 1}번 문제`;
+            document.getElementById('t-q-text').innerText = q.q;
+            
+            document.getElementById('t-opt-a').innerHTML = `A: ${escapeHtml(q.opts.A)}`;
+            document.getElementById('t-opt-b').innerHTML = `B: ${escapeHtml(q.opts.B)}`;
+            
+            let boxC = document.getElementById('t-opt-box-c');
+            let boxD = document.getElementById('t-opt-box-d');
+            
+            if(q.opts.C) {
+                boxC.style.display = 'block';
+                document.getElementById('t-opt-c').innerHTML = `C: ${escapeHtml(q.opts.C)}`;
+            } else {
+                boxC.style.display = 'none';
+            }
+
+            if(q.opts.D) {
+                boxD.style.display = 'block';
+                document.getElementById('t-opt-d').innerHTML = `D: ${escapeHtml(q.opts.D)}`;
+            } else {
+                boxD.style.display = 'none';
+            }
+        }
+
+
+        async function closeAnswers() {
+            // 같은 문제를 두 번 채점하지 않도록, 서버에서 '문제 풀이 중 → 채점 중'으로 바꾸는 데 성공한 한 번만 채점
+            // (교사 화면을 두 개 띄워 놓고 둘 다 눌러도 한 번만 채점됨)
+            const tx = await R('gameState/status').transaction(cur => (cur === null || cur === 'question') ? 'scoring' : undefined);
+            if(!tx.committed) return;
+
+            const snap = await R('players').once('value');
+            {
+                let players = snap.val() || {};
+                let q = questions[globalQ];
+                let updates = {};
+                
+                // 제출 현황 통계용 카운트 객체
+                let statsCounts = { A: 0, B: 0, C: 0, D: 0, none: 0 };
+                
+                for(let uid in players) {
+                    let p = players[uid];
+                    if(p.score === undefined || p.score === -1) continue; // 신분을 아직 안 뽑은 학생은 채점 제외
+                    let currentRole = getRoleStr(p.score);
+                    let correctAns = (q.type === 'common') ? q.ans.default : q.ans[currentRole];
+                    let newScore = p.score;
+                    
+                    // 통계 집계
+                    if(p.answer && statsCounts[p.answer] !== undefined) {
+                        statsCounts[p.answer]++;
+                    } else {
+                        statsCounts.none++;
+                    }
+                    
+                    if(!p.answer) {
+                        updates[`players/${uid}/lastRes`] = 'none';
+                    } else if(p.answer === correctAns) {
+                        newScore += 150;
+                        updates[`players/${uid}/lastRes`] = 'correct';
+                    } else {
+                        if(currentRole === '양반') newScore -= 200;
+                        else if(currentRole === '중인') newScore -= 150;
+                        else if(currentRole === '상민') newScore -= 100;
+                        else if(currentRole === '천민') newScore -= 0; 
+                        
+                        if(newScore < 0) newScore = 0;
+                        updates[`players/${uid}/lastRes`] = 'wrong';
+                    }
+                    updates[`players/${uid}/prevScore`] = p.score; // 신분 상승/강등 안내용
+                    updates[`players/${uid}/score`] = newScore;
+                }
+                
+                await R().update(updates);
+                await R('gameState').update({ status: 'reveal' });
+                {
+                    hideAllScreens();
+                    document.getElementById('t-reveal').classList.remove('hidden');
+                    
+                    // 교사용 화면: 선택 통계 박스 생성
+                    let statsHtml = `
+                        <div class="stat-box" style="border-color: #e74c3c; color: #e74c3c;">A: ${statsCounts.A}명</div>
+                        <div class="stat-box" style="border-color: #3498db; color: #3498db;">B: ${statsCounts.B}명</div>
+                    `;
+                    if (q.opts.C) statsHtml += `<div class="stat-box" style="border-color: #f39c12; color: #f39c12;">C: ${statsCounts.C}명</div>`;
+                    if (q.opts.D) statsHtml += `<div class="stat-box" style="border-color: #2ecc71; color: #27ae60;">D: ${statsCounts.D}명</div>`;
+                    statsHtml += `<div class="stat-box" style="border-color: #7f8c8d; color: #7f8c8d;">미응답: ${statsCounts.none}명</div>`;
+                    
+                    document.getElementById('t-reveal-stats').innerHTML = statsHtml;
+                    
+                    let revealHtml = `<b>[문제 ${globalQ + 1}]</b> ${escapeHtml(q.q)}<br><br>`;
+                    if(q.type === 'common') {
+                        let ansKey = q.ans.default;
+                        revealHtml += `<span style="color: #2f7a4a; font-size: 6vh; font-weight: bold;">✔ 정답: [${ansKey}] ${escapeHtml(q.opts[ansKey])}</span>`;
+                    } else {
+                        revealHtml += `<div style="font-size: 4.2vh; line-height: 1.7;">` +
+                            `👑 <b>양반 정답:</b> [${q.ans['양반']}] ${escapeHtml(q.opts[q.ans['양반']] || '')}<br>` +
+                            `🎩 <b>중인 정답:</b> [${q.ans['중인']}] ${escapeHtml(q.opts[q.ans['중인']] || '')}<br>` +
+                            `🧢 <b>상민 정답:</b> [${q.ans['상민']}] ${escapeHtml(q.opts[q.ans['상민']] || '')}<br>` +
+                            `🌾 <b>천민 정답:</b> [${q.ans['천민']}] ${escapeHtml(q.opts[q.ans['천민']] || '')}` +
+                            `</div>`;
+                    }
+                    document.getElementById('t-reveal-content').innerHTML = revealHtml;
+                }
+            }
+        }
+
+        function proceedAfterReveal() {
+            showLeaderboard();
+            return R('gameState').update({ status: 'leaderboard' });
+        }
+
+        function showLeaderboard() {
+            hideAllScreens();
+            document.getElementById('t-leaderboard').classList.remove('hidden');
+            
+            R('players').once('value', snap => {
+                let listEl = document.getElementById('t-leader-list');
+                listEl.innerHTML = "";
+                let hasYangban = false;
+                
+                let playersArr = [];
+                snap.forEach(child => {
+                    let p = child.val();
+                    if(p.score !== undefined && p.score !== -1) {
+                        playersArr.push(p);
+                    }
+                });
+                
+                // 점수 내림차순 정렬
+                playersArr.sort((a, b) => b.score - a.score);
+                
+                // 각 신분별 최고점(1등) 파악하기
+                let tops = { '양반': -1, '중인': -1, '상민': -1, '천민': -1 };
+                playersArr.forEach(p => {
+                    let role = getRoleStr(p.score);
+                    if (p.score > tops[role]) tops[role] = p.score;
+                });
+                
+                // 화면 표시 (양반 전체 + 각 신분별 최고점만 표시)
+                playersArr.forEach(p => {
+                    let safeName = escapeHtml(p.name);
+                    let role = getRoleStr(p.score);
+                    
+                    let isYangban = (role === '양반');
+                    let isTopInRole = (p.score === tops[role] && tops[role] !== -1);
+
+                    // 양반이거나 해당 신분에서 최고점인 경우에만 그립니다.
+                    if (isYangban || isTopInRole) {
+                        if (isYangban) {
+                            if (isTopInRole) {
+                                // 양반 중에서도 1등
+                                listEl.innerHTML += `<span class="rank-tag champ"><img class="avatar" src="${getRoleImgPath(role)}" alt="">🏆 ${safeName} <span class="who">양반 1위 · ${p.score}점</span></span>`;
+                            } else {
+                                // 1등이 아닌 양반
+                                listEl.innerHTML += `<span class="rank-tag" style="border-color:#e8b4a8;"><img class="avatar" src="${getRoleImgPath(role)}" alt="">${safeName} <span class="who">양반 · ${p.score}점</span></span>`;
+                            }
+                            hasYangban = true;
+                        } else {
+                            // 중인, 상민, 천민 1등
+                            let roleColor = role === '중인' ? '#2980b9' : (role === '상민' ? '#d68910' : '#555555');
+                            listEl.innerHTML += `<span class="rank-tag" style="border-color:${roleColor};"><img class="avatar" src="${getRoleImgPath(role)}" alt="">${safeName} <span class="who">${role} 1위 · ${p.score}점</span></span>`;
+                        }
+                    }
+                });
+                
+                if(!hasYangban) {
+                    listEl.innerHTML = `<div style="width:100%; color:#e74c3c; font-weight:bold; font-size:24px;">아직 양반으로 승격한 백성이 없습니다! 분발하세요!</div>` + listEl.innerHTML;
+                }
+                
+                if(globalQ >= questions.length - 1) {
+                    document.getElementById('btn-next-q').classList.add('hidden');
+                    document.getElementById('btn-final-res').classList.remove('hidden');
+                } else {
+                    document.getElementById('btn-next-q').classList.remove('hidden');
+                    document.getElementById('btn-final-res').classList.add('hidden');
+                }
+            });
+        }
+
+        function calcFinalWinners() {
+            hideAllScreens();
+            document.getElementById('t-final').classList.remove('hidden');
+            
+            R('players').once('value', snap => {
+                let tops = { 
+                    '양반': { names: [], s: -1 }, 
+                    '중인': { names: [], s: -1 }, 
+                    '상민': { names: [], s: -1 }, 
+                    '천민': { names: [], s: -1 } 
+                };
+                
+                snap.forEach(child => {
+                    let p = child.val();
+                    if(p.score === undefined || p.score === -1) return;
+                    let r = getRoleStr(p.score);
+                    
+                    if(p.score > tops[r].s) {
+                        tops[r].s = p.score;
+                        tops[r].names = [p.name];
+                    } else if (p.score === tops[r].s) {
+                        tops[r].names.push(p.name);
+                    }
+                });
+                
+                const renderNames = (roleData) => {
+                    if(roleData.s === -1 || roleData.names.length === 0) return '없음';
+                    return escapeHtml(roleData.names.join(', ')) + ` (${roleData.s}점)`;
+                };
+
+                document.getElementById('top-yangban').innerHTML = renderNames(tops['양반']);
+                document.getElementById('top-jungin').innerHTML = renderNames(tops['중인']);
+                document.getElementById('top-sangmin').innerHTML = renderNames(tops['상민']);
+                document.getElementById('top-cheonmin').innerHTML = renderNames(tops['천민']);
+            });
+        }
+
+        // 전체 초기화: 같은 방 번호를 유지한 채 학생 기록만 지우고 대기실로
+        function resetGame() {
+            if(!confirm("정말 방을 초기화하시겠습니까? 학생 접속과 점수가 모두 지워지고 접속 대기실로 돌아갑니다.\n(방 번호와 QR코드는 그대로입니다)")) return;
+            return R('gameState').set({ status: 'reset', currentQ: 0 })
+                .then(() => R('players').remove())
+                .then(() => R('gameState').set({ status: 'lobby', currentQ: 0 }))
+                .then(() => {
+                    globalQ = 0;
+                    hideAllScreens();
+                    document.getElementById('t-lobby').classList.remove('hidden');
+                });
+        }
+
+        // 수업 끝: 이 방의 데이터를 통째로 삭제
+        function endClass() {
+            if(!confirm("수업을 마칠까요? 이 방의 모든 기록이 삭제됩니다.")) return;
+            return R('gameState').set({ status: 'ended', currentQ: 0 })
+                .then(() => R().remove())
+                .then(() => {
+                    localStorage.removeItem('joseon_teacher_room');
+                    location.href = window.location.href.split('?')[0];
+                });
+        }
+
+        /* 학생용 로직 */
+        function initStudent() {
+            hideAllScreens();
+            document.getElementById('s-login').classList.remove('hidden');
+            // QR로 들어왔으면 방 번호 입력칸을 숨김
+            const fromQR = roomCode.length === 4;
+            document.getElementById('room-input-wrap').classList.toggle('hidden', fromQR);
+            document.getElementById('room-joined-label').classList.toggle('hidden', !fromQR);
+            document.getElementById('room-joined-code').innerText = roomCode;
+            let savedNick = localStorage.getItem('joseon_nick');
+            if(savedNick) {
+                document.getElementById('nickname').value = savedNick;
+            }
+        }
+
+        function joinGame() {
+            if(roomCode.length !== 4) {
+                roomCode = document.getElementById('room-input').value.replace(/[^0-9]/g, '');
+                if(roomCode.length !== 4) return alert("방 번호 4자리를 입력하세요!");
+            }
+            let nick = document.getElementById('nickname').value.trim();
+            if(!nick) return alert("닉네임을 입력하세요!");
+            
+            localStorage.setItem('joseon_nick', nick);
+
+            // 선생님이 만든 방이 있는지 먼저 확인
+            R('gameState').once('value', gsSnap => {
+            if(!gsSnap.val()) {
+                if(!document.getElementById('room-input-wrap').classList.contains('hidden')) roomCode = '';
+                return alert("그런 방이 없어요. 선생님 화면의 방 번호를 다시 확인해 주세요!");
+            }
+            // 새로고침해도 같은 방에 남도록 주소에 방 번호를 붙여둠
+            if(!urlParams.get('room')) history.replaceState(null, '', window.location.pathname + '?student=true&room=' + roomCode);
+
+            R('players/' + myUid).once('value', snap => {
+                let existingData = snap.val();
+                let initialScore = (existingData && existingData.score !== -1) ? existingData.score : -1;
+
+                R('players/' + myUid).set({ name: nick, score: initialScore, answer: null, lastRes: null }).then(() => {
+                    hideAllScreens();
+                    document.getElementById('s-waiting').classList.remove('hidden');
+                    document.getElementById('s-wait-text').innerText = "대기실 입장 완료! 선생님 화면을 보세요.";
+                    listenGameState();
+                });
+            });
+            });
+        }
+
+        function listenGameState() {
+            R('gameState').off();
+            R('gameState').on('value', snap => {
+                let gs = snap.val();
+                if(!gs || gs.status === 'ended') {
+                    R('gameState').off();
+                    alert("수업이 끝났습니다. 수고했어요! 👏");
+                    location.href = window.location.pathname + '?student=true';
+                    return;
+                }
+                globalState = gs.status;
+                globalQ = gs.currentQ;
+
+                if(globalState === 'reset' || globalState === 'lobby') {
+                    // 선생님이 초기화했으면 내 기록이 지워져 있음 → 같은 닉네임으로 자동 재입장
+                    R('players/' + myUid).once('value', pSnap => {
+                        if(!pSnap.val()) {
+                            localScore = -1;
+                            R('players/' + myUid).set({ name: localStorage.getItem('joseon_nick') || '학생', score: -1 });
+                            showWaitMsg("🔄 선생님이 게임을 새로 시작했어요!<br><br>선생님이 시작할 때까지 기다려주세요.");
+                        } else if(globalState === 'lobby') {
+                            showWaitMsg("대기실 입장 완료! 선생님이 시작할 때까지 기다려주세요.");
+                        }
+                    });
+                    return;
+                }
+
+                if(globalState === 'role_draw') {
+                    hideAllScreens();
+                    document.getElementById('s-role-draw').classList.remove('hidden');
+                    R('players/' + myUid).once('value', pSnap => {
+                        let p = pSnap.val();
+                        if(!p) return;
+                        if(p.score === -1) {
+                            document.getElementById('s-role-msg').innerText = "내 인생을 결정할 신분을 뽑으세요!";
+                            document.getElementById('btn-draw-role').classList.remove('hidden');
+                        } else {
+                            updateStudentUI(p.score);
+                            showWaitMsg(`당신의 신분은<br><br>${getRoleImgHtml(getRoleStr(p.score), '100px', true)}<br><br>입니다. 선생님의 시작을 기다리세요!`);
+                        }
+                    });
+                } else if (globalState === 'rule_intro') {
+                    showWaitMsg("📜 <span style='color:#d35400;'>게임 규칙 안내</span> 📜<br><br>오답 시 신분이 높을수록 감점이 커집니다!<br>(양반 -200 | 중인 -150 | 상민 -100 | 천민 0)<br><br>선생님이 게임 시작을 준비 중입니다!");
+                } else if (globalState === 'question') {
+                    hideAllScreens();
+                    document.getElementById('s-top-bar').classList.remove('hidden');
+                    document.getElementById('s-question').classList.remove('hidden');
+                    
+                    let q = questions[globalQ];
+                    document.getElementById('s-question-text').innerText = q.q;
+                    
+                    let optContainer = document.getElementById('s-options-container');
+                    optContainer.innerHTML = "";
+                    setAnswerStatus('');
+                    for(let key in q.opts) {
+                        let btn = document.createElement('button');
+                        btn.className = 'student-option-btn';
+                        btn.id = 'btn-s-' + key;
+                        btn.innerHTML = `<b>${key}:</b> ${escapeHtml(q.opts[key])}`;
+                        btn.onclick = (function(k) {
+                            return function() { submitAnswer(k); };
+                        })(key);
+                        optContainer.appendChild(btn);
+                    }
+                    
+                    R('players/' + myUid).once('value', pSnap => {
+                        let p = pSnap.val();
+                        if(p && p.score !== -1) updateStudentUI(p.score);
+                        if(p && p.answer) {
+                            let selBtn = document.getElementById('btn-s-' + p.answer);
+                            if(selBtn) selBtn.classList.add('selected');
+                            setAnswerStatus('done');
+                        }
+                    });
+
+                } else if (globalState === 'reveal') {
+                    R('players/' + myUid).once('value', pSnap => {
+                        let p = pSnap.val();
+                        if(!p) return;
+                        
+                        if(p.score === -1) { showWaitMsg("아직 신분을 뽑지 않았어요. 다음 게임에 참여해 주세요!"); return; }
+                        let oldRole = getRoleStr(p.prevScore !== undefined ? p.prevScore : p.score);
+                        updateStudentUI(p.score);
+                        let newRole = getRoleStr(p.score);
+                        
+                        let imgHtml = `<br><br>${getRoleImgHtml(newRole, '90px', false, oldRole !== newRole)}<br><br>`;
+                        let msg = "";
+                        let bgColor = ""; 
+                        
+                        if(p.lastRes === 'correct') {
+                            msg = `🎉 정답입니다! (+150점)<br>`;
+                            bgColor = "#d4efff"; // 연한 하늘색
+                        } else if(p.lastRes === 'wrong') {
+                            msg = `❌ 오답입니다!<br>`;
+                            bgColor = "#ffdce0"; // 연한 빨간색
+                        } else {
+                            msg = `⏳ 미응답 처리되었습니다.<br>`;
+                            bgColor = "#f2f4f4"; // 연한 회색
+                        }
+
+                        if(oldRole !== newRole) {
+                            let ranks = ['천민', '상민', '중인', '양반'];
+                            let oldIdx = ranks.indexOf(oldRole);
+                            let newIdx = ranks.indexOf(newRole);
+                            if(newIdx > oldIdx) {
+                                msg += `<br><span style="color: #27ae60; font-size: 3.5vh; font-weight: bold;">📈 축하합니다! ${oldRole}에서 ${newRole}(으)로 신분 상승하셨습니다! 🎉</span><br>`;
+                            } else {
+                                msg += `<br><span style="color: #e74c3c; font-size: 3.5vh; font-weight: bold;">📉 안타깝습니다... ${oldRole}에서 ${newRole}(으)로 강등되었습니다.</span><br>`;
+                            }
+                        }
+
+                        msg += imgHtml + `현재 신분: <b>${newRole}</b>`;
+                        // 배경색 파라미터를 추가해서 화면에 표시
+                        showWaitMsg(msg, bgColor);
+                    });
+                } else if (globalState === 'scoring') {
+                    showWaitMsg("⏳ 정답 마감!<br><br>채점 중이에요...");
+                } else if (globalState === 'leaderboard') {
+                    showWaitMsg("📊 순위표 공개 중!<br><br>선생님 화면을 확인하세요!");
+                } else if (globalState === 'intermission') {
+                    R('players/' + myUid).once('value', pSnap => {
+                        let p = pSnap.val();
+                        if(p && p.score !== -1) updateStudentUI(p.score);
+                        let role = getRoleStr(localScore);
+                        showWaitMsg(`🚨 신분별 퀴즈 시작! 🚨<br><br>${getRoleImgHtml(role, '80px', true)}<br><br>신분에 맞는 정답을 선택하세요!`);
+                    });
+                } else if (globalState === 'debriefing') {
+                    showWaitMsg("💡 선생님의 설명을 잘 들어보세요!");
+                } else if (globalState === 'final') {
+                    showWaitMsg("🏆 게임 종료! 🏆<br><br>선생님 화면에서 결과를 확인하세요!");
+                }
+            });
+        }
+
+        // 신분 뽑기 확률 설정 및 반영
+        function drawRole() {
+            let rScore;
+            // 1부터 100까지의 랜덤 숫자 생성
+            const rand = Math.floor(Math.random() * 100) + 1; 
+            
+            // 확률 분배
+            if (rand <= 10) rScore = 950;       // 10%: 양반
+            else if (rand <= 35) rScore = 700;  // 25%: 중인 (11~35)
+            else if (rand <= 75) rScore = 400;  // 40%: 상민 (36~75)
+            else rScore = 200;                  // 25%: 천민 (76~100)
+            
+            const finalRole = getRoleStr(rScore);
+            
+            document.getElementById('btn-draw-role').classList.add('hidden');
+            let msgEl = document.getElementById('s-role-msg');
+            
+            let roles = ['천민', '상민', '중인', '양반'];
+            let count = 0;
+            let maxCount = 14; 
+            
+            let shuffleInterval = setInterval(() => {
+                let randomRole = roles[Math.floor(Math.random() * roles.length)];
+                msgEl.innerHTML = `운명의 신분을 섞는 중...<br><br>${getRoleImgHtml(randomRole, '110px', true)}`;
+                count++;
+                
+                if(count >= maxCount) {
+                    clearInterval(shuffleInterval);
+                    R('players/' + myUid).update({ score: rScore }).then(() => {
+                        updateStudentUI(rScore);
+                        showWaitMsg(`🎉 당신의 신분은<br><br>${getRoleImgHtml(finalRole, '120px', true, true)}<br><br>입니다!`);
+                    });
+                }
+            }, 150);
+        }
+
+        function updateStudentUI(score) {
+            localScore = score;
+            let role = getRoleStr(score);
+            
+            let roleEl = document.getElementById('s-current-role');
+            if(roleEl) roleEl.innerText = `${role} (${score}점)`;
+
+            let topBarImg = document.getElementById('top-bar-role-img');
+            if(topBarImg) topBarImg.src = getRoleImgPath(role);
+
+            let badge = document.getElementById('persistent-badge');
+            let badgeImg = document.getElementById('badge-img');
+            let badgeText = document.getElementById('badge-text');
+            if(badge && badgeImg && badgeText) {
+                badgeImg.src = getRoleImgPath(role);
+                badgeText.innerText = role;
+            }
+
+            let displayScore = score > 1200 ? 1200 : score; 
+            let percent = (displayScore / 1200) * 100;
+            let fillEl = document.getElementById('s-score-fill');
+            let pinEl = document.getElementById('s-score-pin');
+            if(fillEl) fillEl.style.width = percent + "%";
+            if(pinEl) {
+                pinEl.style.left = Math.min(Math.max(percent, 7), 93) + "%"; // 양 끝에서 잘리지 않게
+                pinEl.innerText = score + "점";
+            }
+        }
+
+        // bgColor 파라미터 추가 (기본값 빈 문자열)
+        function showWaitMsg(msg, bgColor = "") {
+            hideAllScreens();
+            let topBar = document.getElementById('s-top-bar');
+            let badge = document.getElementById('persistent-badge');
+            let waiting = document.getElementById('s-waiting');
+            let waitText = document.getElementById('s-wait-text');
+            
+            // 색상 지정이 있으면 적용, 없으면 기본 화면색으로 초기화
+            if(waiting) {
+                waiting.style.backgroundColor = bgColor; 
+            }
+            
+            if(topBar && localScore > -1) topBar.classList.remove('hidden');
+            if(waiting) waiting.classList.remove('hidden');
+            if(waitText) waitText.innerHTML = msg;
+        }
+
+        let answerSeq = 0;
+        function submitAnswer(ans) {
+            document.querySelectorAll('.student-option-btn').forEach(b => b.classList.remove('selected'));
+            let btn = document.getElementById('btn-s-' + ans);
+            if(btn) btn.classList.add('selected');
+            const seq = ++answerSeq;
+            setAnswerStatus('sending');
+            R('players/' + myUid).update({ answer: ans }).then(() => {
+                if(seq === answerSeq) setAnswerStatus('done'); // 마지막으로 누른 답이 서버에 도착했을 때만 '제출 완료'
+            });
+        }
+
+        // 학생이 자기 답이 선생님께 도착했는지 알 수 있게
+        function setAnswerStatus(state) {
+            const el = document.getElementById('s-answer-status');
+            if(!el) return;
+            el.className = state ? 'ans-' + state : 'hidden';
+            el.innerHTML = state === 'sending' ? '<span class="spinner"></span> 선생님께 보내는 중...'
+                         : state === 'done' ? '✔ 제출 완료! (바꾸고 싶으면 다른 답을 누르세요)' : '';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "//": "에뮬레이터(내 컴퓨터 시험) 전용 설정. 실제 배포는 firebase.json 을 쓰고, 규칙은 콘솔에서 직접 게시합니다.",
+  "database": { "rules": "rules/shared-rules.json" },
+  "emulators": {
+    "auth": { "host": "127.0.0.1", "port": 9099 },
+    "database": { "host": "127.0.0.1", "port": 9000 },
+    "ui": { "enabled": false },
+    "singleProjectMode": true
+  }
+}

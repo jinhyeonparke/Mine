@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://edutech-mouseyear.web.app/sitemap.xml

@@ -1,0 +1,28 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 반(교실)마다 방 코드(대문자·숫자 5자리)로 따로 저장해요
+    function validRoom(roomId) {
+      return roomId.matches('^[A-Z0-9]{5}$');
+    }
+    // 그 반 게임이 열려 있을 때만 학생 기록을 받아요 (마감 뒤 늦게 도착한 답은 거절)
+    function roomOpen(roomId) {
+      return get(/databases/$(database)/documents/earthGame/$(roomId)).data.status == 'open';
+    }
+
+    // 반별 게임 상태 (교사가 열기·마감·초기화)
+    match /earthGame/{roomId} {
+      allow read, write: if validRoom(roomId);
+    }
+    // 반별 참여 학생 · 결과 · 문항별 풀이 기록
+    match /earthGame/{roomId}/{col}/{id} {
+      allow read: if validRoom(roomId) && col in ['players', 'results', 'stats'];
+      allow create, update: if validRoom(roomId) && col in ['players', 'results', 'stats'] && roomOpen(roomId);
+      allow delete: if validRoom(roomId) && col in ['players', 'results', 'stats'];   // 전체 초기화
+    }
+    // 그 밖의 데이터는 모두 차단
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

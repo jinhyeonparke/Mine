@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지구를 지켜라 [재활용]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/student.css">
+</head>
+<body class="student">
+
+<!-- 불러오는 중 / 대기 -->
+<section class="screen active" id="sWait">
+  <div class="s-center">
+    <div class="s-earth" id="waitEarth"></div>
+    <h1 class="s-title">지구를 지켜라 <span>[재활용]</span></h1>
+    <div class="notice hidden" id="waitNotice"></div>
+    <p class="s-msg" id="waitMsg">연결하는 중<span class="dots"></span></p>
+  </div>
+</section>
+
+<!-- 방 코드 입력 (QR 없이 주소로 들어왔을 때) -->
+<section class="screen" id="sCode">
+  <div class="s-center">
+    <div class="s-earth" id="codeEarth"></div>
+    <h1 class="s-title">지구를 지켜라 <span>[재활용]</span></h1>
+    <form class="join-card" id="codeForm" autocomplete="off">
+      <label for="codeInput">선생님 화면의 방 코드를 입력해 주세요</label>
+      <input id="codeInput" maxlength="5" placeholder="예) K7P2Q" required style="text-transform:uppercase;letter-spacing:.2em">
+      <button class="btn" type="submit">들어가기</button>
+    </form>
+  </div>
+</section>
+
+<!-- 이름 입력 -->
+<section class="screen" id="sJoin">
+  <div class="s-center">
+    <div class="s-earth" id="joinEarth"></div>
+    <h1 class="s-title">지구를 지켜라 <span>[재활용]</span></h1>
+    <form class="join-card" id="joinForm" autocomplete="off">
+      <div class="room-chip">방 코드 <b id="joinRoom"></b></div>
+      <label for="nameInput">이름을 입력해 주세요</label>
+      <input id="nameInput" maxlength="12" placeholder="예) 김지구" required>
+      <button class="btn" type="submit">확인</button>
+    </form>
+  </div>
+</section>
+
+<!-- 게임 -->
+<section class="screen" id="sGame">
+  <header class="g-top">
+    <span class="g-progress" id="gProgress">1 / 14</span>
+    <div class="g-bar"><i id="gBar"></i></div>
+    <span class="g-name" id="gName"></span>
+  </header>
+  <div class="g-main">
+    <aside class="g-side"><div id="gThermo"></div></aside>
+    <section class="g-q">
+      <div class="q-card">
+        <div class="q-icon" id="qIcon"></div>
+        <div class="q-text">
+          <h2 class="q-item" id="qItem"></h2>
+          <p class="q-ask">어떻게 버려야 할까요?</p>
+        </div>
+      </div>
+      <div class="choices" id="choices"></div>
+    </section>
+  </div>
+
+  <div class="fb-overlay hidden" id="feedback">
+    <div class="fb-card">
+      <div class="fb-mark" id="fbMark"></div>
+      <h3 class="fb-title" id="fbTitle"></h3>
+      <div class="fb-temp" id="fbTemp"></div>
+      <div class="fb-answer" id="fbAnswer"></div>
+      <p class="fb-tip" id="fbTip"></p>
+      <button class="btn" id="fbNext">다음 문제 ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- 엔딩 -->
+<section class="screen" id="sEnd">
+  <canvas class="fw-canvas" id="endFw"></canvas>
+  <div class="s-center end-wrap">
+    <div class="end-art" id="endArt"></div>
+    <div class="end-body">
+    <h2 class="end-title" id="endTitle"></h2>
+    <p class="end-msg" id="endMsg"></p>
+    <div class="end-actions">
+      <button class="btn orange" id="btnSubmit">결과 제출하기 📮</button>
+      <button class="btn" id="btnRetry">다시 풀어보기 ⟳</button>
+    </div>
+    <p class="end-note hidden" id="endNote"></p>
+    <div class="real-life">♻️ 실생활에서도 꼭 재활용을 해보아요!</div>
+    </div>
+  </div>
+</section>
+
+<!-- 마감 -->
+<section class="screen" id="sClosed">
+  <div class="s-center">
+    <div class="s-earth" id="closedEarth"></div>
+    <h2 class="s-title">게임이 마감되었어요</h2>
+    <p class="s-msg">선생님 화면을 함께 봐요! 👀</p>
+    <div class="real-life">♻️ 실생활에서도 꼭 재활용을 해보아요!</div>
+  </div>
+</section>
+
+<script type="module" src="js/student.js"></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1b3a">
+<title>떠나보자 세계일주</title>
+<meta name="description" content="3D 지구본으로 떠나는 우리 반 세계 여행 수업">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌍%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Jua&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 공용 SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="plane" viewBox="0 0 320 120">
+    <path d="M40 54 L16 6 L46 6 L92 50Z" fill="#ff6b57"/>
+    <path d="M26 20 L38 20 L52 34 L33 34Z" fill="#ffc94a"/>
+    <path d="M34 62 L4 42 L28 42 L70 58Z" fill="#dbe4f2"/>
+    <path d="M22 63 C22 50 50 45 82 45 L232 45 C276 45 308 58 308 68 C308 79 276 86 232 86 L72 86 C44 86 22 76 22 63Z" fill="#ffffff"/>
+    <path d="M26 70 C58 82 100 82 232 82 C268 82 296 76 306 70 C302 81 272 86 232 86 L72 86 C48 86 32 79 26 70Z" fill="#dfe7f3"/>
+    <path d="M36 67 L300 67" stroke="#ffc94a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M268 53 C280 55 290 60 295 65 L272 65Z" fill="#12305e"/>
+    <g fill="#12305e"><circle cx="100" cy="58" r="3.4"/><circle cx="114" cy="58" r="3.4"/><circle cx="128" cy="58" r="3.4"/><circle cx="142" cy="58" r="3.4"/><circle cx="156" cy="58" r="3.4"/><circle cx="170" cy="58" r="3.4"/><circle cx="184" cy="58" r="3.4"/><circle cx="198" cy="58" r="3.4"/><circle cx="212" cy="58" r="3.4"/><circle cx="226" cy="58" r="3.4"/><circle cx="240" cy="58" r="3.4"/></g>
+    <path d="M152 72 L92 116 L122 116 L212 74Z" fill="#c3cfe3"/>
+    <path d="M152 72 L212 74 L200 80 L146 78Z" fill="#aebbd3"/>
+    <rect x="146" y="88" width="38" height="15" rx="7.5" fill="#12305e"/>
+    <rect x="178" y="90" width="6" height="11" rx="3" fill="#ffc94a"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 200 90">
+    <path d="M36 82 C10 82 4 56 26 48 C22 24 56 14 70 32 C82 6 130 6 138 38 C170 30 196 56 176 76 C172 80 166 82 160 82Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<div id="app">
+  <!-- 상단 공통 버튼 -->
+  <header id="chrome">
+    <div class="chrome-left">
+      <button id="btnBack" class="ibtn" aria-label="뒤로가기" title="뒤로가기"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>뒤로</span></button>
+      <div id="credit">작성자: 과학교육과 <b>jxxngus@gmail.com</b></div>
+      <div id="whoami" hidden></div>
+    </div>
+    <div class="chrome-right">
+      <button id="btnFreeze" class="ibtn freeze" hidden aria-pressed="false"><span class="ico">❄️</span><span class="lbl">학생들 얼리기</span></button>
+      <button id="btnQR" class="ibtn" aria-label="QR 코드" title="학생 입장 QR 코드"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 5.5h2v2h-2zM16.5 5.5h2v2h-2zM5.5 16.5h2v2h-2zM14 14h3v3h-3zM18 18h3v3h-3zM18 14h3M14 18v3" fill="currentColor" stroke="currentColor" stroke-width=".6"/></svg><span>QR</span></button>
+      <button id="btnReset" class="ibtn" aria-label="초기화" title="초기화"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v5h5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>초기화</span></button>
+    </div>
+  </header>
+
+  <!-- 1. 시작 화면 -->
+  <section class="screen" data-screen="start">
+    <div class="collage">
+      <figure class="pane p1"><i style="background-image:url('img/c/us/liberty.jpg')"></i><figcaption>자유의 여신상 · 뉴욕</figcaption></figure>
+      <figure class="pane p2"><i style="background-image:url('img/c/fr/eiffel.jpg')"></i><figcaption>에펠탑 · 파리</figcaption></figure>
+      <figure class="pane p3"><i style="background-image:url('img/c/kr/gyeongbokgung.jpg')"></i><figcaption>경복궁 · 서울</figcaption></figure>
+      <figure class="pane p4"><i style="background-image:url('img/c/cn/greatwall.jpg')"></i><figcaption>만리장성 · 베이징</figcaption></figure>
+    </div>
+    <div class="start-veil"></div>
+    <div class="start-center">
+      <div class="stamp-ring">WORLD TOUR · CLASS PASSPORT · WORLDRIVE ·</div>
+      <p class="kicker"><span>✦</span> 우리 반이 함께 떠나는 <span>✦</span></p>
+      <h1 class="title"><span class="t1">떠나보자</span><span class="t2">세계일주</span></h1>
+      <svg class="title-arc" viewBox="0 0 600 90" aria-hidden="true"><path d="M10 80 Q300 -40 590 60" fill="none" stroke="#ffc94a" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/><use href="#plane" x="520" y="22" width="76" height="30" transform="rotate(14 558 37)"/></svg>
+      <button id="btnStart" class="cta">여행 시작하기 <i>✈</i></button>
+      <p class="start-sub">25곳의 나라와 극지 과학기지 · 3D 지구본 · 우리 반 여행계획표</p>
+    </div>
+    <button id="btnCredits" class="textlink">ⓘ 사진 출처</button>
+  </section>
+
+  <!-- 학생 입장 -->
+  <section class="screen" data-screen="join">
+    <div class="sky"><svg class="cl c1"><use href="#cloud"/></svg><svg class="cl c2"><use href="#cloud"/></svg><svg class="cl c3"><use href="#cloud"/></svg></div>
+    <form id="joinForm" class="pass join-pass">
+      <div class="pass-main">
+        <div class="pass-head"><b>BOARDING PASS</b><span>떠나보자 세계일주</span></div>
+        <h2>탑승객 이름을 적어 주세요</h2>
+        <label class="field"><span>PASSENGER · 이름</span><input id="joinName" maxlength="10" autocomplete="off" placeholder="예: 김하늘" required></label>
+        <div class="pass-row"><div><span>FROM</span><b>우리 교실</b></div><div class="pass-plane"><svg><use href="#plane"/></svg></div><div><span>TO</span><b>전 세계</b></div></div>
+        <button class="cta" type="submit">탑승하기 <i>✈</i></button>
+      </div>
+      <div class="pass-stub"><span>WR 2026</span><div class="barcode"></div><span>SEAT 1A</span></div>
+    </form>
+  </section>
+
+  <!-- 2. 비행기 화면 -->
+  <section class="screen" data-screen="intro">
+    <div class="sky dawn"><i class="sun"></i><svg class="cl c1"><use href="#cloud"/></svg><svg class="cl c2"><use href="#cloud"/></svg><svg class="cl c3"><use href="#cloud"/></svg><svg class="cl c4"><use href="#cloud"/></svg><svg class="cl c5"><use href="#cloud"/></svg></div>
+    <div class="intro-flight">
+      <svg class="trail" viewBox="0 0 1000 300" preserveAspectRatio="none"><path d="M-20 250 C200 240 380 60 620 110 S900 120 1020 40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <svg class="intro-plane"><use href="#plane"/></svg>
+    </div>
+    <div class="intro-text">
+      <h2 id="introLine" aria-label="우리 함께 전 세계를 여행해보자!"></h2>
+      <button id="btnIntroNext" class="cta">지구본으로 출발 <i>🌍</i></button>
+    </div>
+  </section>
+
+  <!-- 3. 지구본 -->
+  <section class="screen" data-screen="globe">
+    <div id="globeWrap"><canvas id="globeCanvas"></canvas><div id="pins"></div></div>
+    <div class="globe-hint"><b>지구본을 돌려 보세요</b><span>손가락이나 마우스로 끌면 360° 회전 · 반짝이는 점을 누르면 나라 정보가 나와요</span></div>
+    <aside id="bubble" hidden>
+      <i class="tail"></i>
+      <button class="x" id="bubbleClose" aria-label="닫기">×</button>
+      <div class="b-photo"><img id="bPhoto" alt=""><span id="bPhotoCap"></span></div>
+      <div class="b-body">
+        <div class="b-title"><img id="bFlag" alt=""><div><h3 id="bName"></h3><small id="bEn"></small></div></div>
+        <dl>
+          <div><dt>🌏 대륙</dt><dd id="bCont"></dd></div>
+          <div><dt>🍽️ 대표 음식</dt><dd id="bFood"></dd></div>
+          <div><dt>🏛️ 대표 건축물</dt><dd id="bLand"></dd></div>
+        </dl>
+        <p id="bOver"></p>
+        <button id="btnTravel" class="cta small">여행해보기 <i>✈</i></button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- 4. 비행 → 착륙 -->
+  <section class="screen" data-screen="flight">
+    <div class="sky high"><svg class="cl c1"><use href="#cloud"/></svg><svg class="cl c2"><use href="#cloud"/></svg><svg class="cl c3"><use href="#cloud"/></svg><svg class="cl c4"><use href="#cloud"/></svg><svg class="cl c5"><use href="#cloud"/></svg></div>
+    <svg class="flight-plane" id="flightPlane"><use href="#plane"/></svg>
+    <div class="pass flight-pass">
+      <div class="pass-main">
+        <div class="pass-head"><b>BOARDING PASS</b><span id="fFlightNo">WR 001</span></div>
+        <div class="pass-row big"><div><span>FROM</span><b>ICN</b><em>우리 교실</em></div><div class="pass-plane"><svg><use href="#plane"/></svg></div><div><span>TO</span><b id="fCode">CDG</b><em id="fName">프랑스</em></div></div>
+        <div class="pass-meta"><div><span>PASSENGER</span><b id="fPassenger">우리 반 모두</b></div><div><span>DESTINATION</span><b id="fLandmark">에펠탑</b></div></div>
+      </div>
+      <div class="pass-stub"><img id="fFlag" alt=""><div class="barcode"></div><span>GATE 🌍</span></div>
+    </div>
+    <p class="flight-msg" id="fMsg">구름 위를 날고 있어요…</p>
+    <button id="btnLand" class="cta">착륙하기 <i>🛬</i></button>
+  </section>
+
+  <!-- 5. 나라 상세 -->
+  <section class="screen" data-screen="country">
+    <div class="c-hero" id="cHero">
+      <div class="c-hero-bg" id="cHeroBg"></div>
+      <div class="c-hero-in">
+        <img id="cFlag" alt="">
+        <div><small id="cEn"></small><h2 id="cName"></h2><p id="cCont"></p></div>
+        <div class="arrived"><span>ARRIVED</span><b id="cCode"></b><span>WORLDRIVE</span></div>
+      </div>
+      <nav class="tabs" id="cTabs" role="tablist"></nav>
+    </div>
+    <div class="c-body" id="cBody"></div>
+  </section>
+
+  <!-- 여행 계획표 만들기 (학생) -->
+  <section class="screen" data-screen="planner">
+    <div class="planner">
+      <header class="pg-head"><small>MY TRAVEL PLAN</small><h2>나만의 여행 계획표 세우기</h2></header>
+      <div class="pl-grid">
+        <div class="pl-col">
+          <section class="pl-step"><h3><i>1</i>어느 나라로 떠날까요?</h3><p class="pl-note" id="plNote"></p><div class="pl-countries" id="plCountries"></div></section>
+          <section class="pl-step"><h3><i>2</i>여행 사진을 골라요 <small class="pl-multi">여러 장 고를 수 있어요</small></h3><p class="pl-note" id="plPhotoCount"></p><div class="pl-photos" id="plPhotos"><p class="pl-empty">먼저 나라를 골라 주세요</p></div></section>
+        </div>
+        <div class="pl-col">
+          <section class="pl-step ticket">
+            <h3><i>3</i>여행 이름과 코스를 적어요</h3>
+            <label class="field"><span>내 여행의 이름</span><input id="plTitle" maxlength="24" placeholder="예: 나만의 서울로 슝"></label>
+            <ol class="route" id="plRoute">
+              <li><i>1</i><label class="field"><span>코스 1</span><input maxlength="30" placeholder="예: 남산타워"></label></li>
+              <li><i>2</i><label class="field"><span>코스 2</span><input maxlength="30" placeholder="예: 롯데타워"></label></li>
+              <li><i>3</i><label class="field"><span>코스 3</span><input maxlength="30" placeholder="예: 한정식"></label></li>
+              <li><i>4</i><label class="field"><span>코스 4</span><input maxlength="30" placeholder="예: 한강 산책"></label></li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 우리반 여행계획표 -->
+  <section class="screen" data-screen="board">
+    <div class="board">
+      <header class="pg-head"><small>OUR CLASS TRAVEL PLANS</small><h2>우리반 여행계획표</h2><p id="boardCount"></p></header>
+      <div class="cards" id="cards"></div>
+      <div class="board-empty" id="boardEmpty"><svg><use href="#plane"/></svg><b>아직 도착한 여행 계획표가 없어요</b><span id="boardEmptyMsg">QR 코드로 학생들을 초대하면, 제출하는 순간 이곳에 바로 나타나요.</span></div>
+    </div>
+  </section>
+
+  <!-- 7. 마무리 -->
+  <section class="screen" data-screen="wrap">
+    <div class="sky dusk"><i class="sun"></i><svg class="cl c1"><use href="#cloud"/></svg><svg class="cl c3"><use href="#cloud"/></svg><svg class="cl c5"><use href="#cloud"/></svg></div>
+    <div class="wrap-in">
+      <small>LANDING · 여행을 마치며</small>
+      <div class="wrap-q">
+        <article><i>💭</i><h2>오늘 여러 나라로 떠나본<br>기분이 어떤가요?</h2></article>
+        <article><i>📚</i><h2>무엇을 배웠나요?</h2></article>
+      </div>
+      <div class="wrap-stats"><p id="wrapStat"></p><div id="wrapFlags"></div></div>
+    </div>
+  </section>
+
+  <!-- 우측 하단 버튼 -->
+  <div id="fab"></div>
+</div>
+
+<!-- 얼리기 -->
+<div id="frozen" hidden><div class="flakes"></div><div class="frozen-card"><b>❄️</b><h2>잠깐, 멈춤!</h2><p>선생님 이야기에 귀 기울여 주세요</p></div></div>
+
+<!-- 모달 -->
+<div id="modal" hidden><div class="modal-bg" data-close></div><div class="modal-box" id="modalBox" role="dialog" aria-modal="true"></div></div>
+<div id="toast" hidden></div>
+<div id="banner" hidden></div>
+<div id="loading"><svg><use href="#plane"/></svg><span>탑승 준비 중…</span></div>
+
+<script src="vendor/qrcode.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

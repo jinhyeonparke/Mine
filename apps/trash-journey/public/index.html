@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쓰레기의 여행</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/qrcode.min.js"></script>
+</head>
+<body>
+
+<!-- 공통 버튼: 오른쪽 위 -->
+<div class="topbar">
+  <button class="btn ghost small" id="btnBack">◀ 뒤로</button>
+  <button class="btn red small" id="btnReset">전체 초기화 ⟳</button>
+</div>
+
+<!-- 1. 시작 -->
+<section class="screen" id="start">
+  <div class="scene-host" id="startScene"></div>
+  <div class="credit">작성자: 과학교육과 jxxngus@gmail.com</div>
+  <div class="start-panel">
+    <div class="start-chars" id="startChars"></div>
+    <h1 class="title">쓰레기의 여행</h1>
+    <p class="subtitle">우리가 버린 쓰레기는 어디로 갈까?</p>
+    <button class="btn big" id="btnStart">시작하기 ▶</button>
+  </div>
+</section>
+
+<!-- 2. 쓰레기 소개 -->
+<section class="screen" id="intro">
+  <div class="intro-bubbles"><i></i><i></i><i></i><i></i></div>
+  <div class="intro-grid" id="introGrid"></div>
+  <h2 class="intro-q" id="introQ">우리가 버린 쓰레기, <em>어디로 갈까요?</em></h2>
+  <div class="corner br"><button class="btn" id="btnToSelect">다음 페이지 ▶</button></div>
+</section>
+
+<!-- 3. 쓰레기 고르기 -->
+<section class="screen" id="select">
+  <div class="half good">
+    <div class="half-bg" id="bgGood"></div>
+    <div class="half-head"><span class="half-badge">♻️</span><div><h2>분리배출한 쓰레기의 여행</h2><p>규칙에 맞게 버리면 어디로 갈까요?</p></div></div>
+    <div class="cards" id="cardsGood"></div>
+  </div>
+  <div class="half bad">
+    <div class="half-bg" id="bgBad"></div>
+    <div class="half-head"><span class="half-badge">🌊</span><div><h2>함부로 버린 쓰레기의 여행</h2><p>아무 데나 버리면 어디로 갈까요?</p></div></div>
+    <div class="cards" id="cardsBad"></div>
+  </div>
+  <div class="corner bl tools" id="teacherTools">
+    <button class="btn ghost" id="btnQR">📱 QR</button>
+    <button class="btn ghost" id="btnTimer">⏱ <span id="timerMini">타이머</span></button>
+  </div>
+  <div class="corner br"><button class="btn orange" id="btnToEnding">결말로 ▶</button></div>
+
+  <!-- QR 크게 보기 -->
+  <div class="modal hidden" id="qrModal">
+    <div class="modal-card qr-card">
+      <h3>📱 QR코드를 찍고 함께 여행을 떠나요!</h3>
+      <div id="qrcode"></div>
+      <div class="qr-url" id="qrUrl"></div>
+      <button class="btn" id="btnQRClose">닫기 ✕</button>
+    </div>
+  </div>
+
+  <!-- 타이머 (시간이 끝나도 아무것도 닫히지 않아요) -->
+  <div class="modal light hidden" id="timerModal">
+    <div class="modal-card timer-card" id="timer">
+      <div class="timer-ring">
+        <svg viewBox="0 0 220 220"><circle class="tr-bg" cx="110" cy="110" r="96"/><circle class="tr-fg" id="timerArc" cx="110" cy="110" r="96"/></svg>
+        <div class="timer-time"><span id="timerMin">00</span>:<span id="timerSec">00</span></div>
+      </div>
+      <div class="timer-adjust">
+        <div class="adj"><button class="tbtn plus" data-t="60">＋</button><span>분</span><button class="tbtn minus" data-t="-60">－</button></div>
+        <div class="adj"><button class="tbtn plus" data-t="15">＋</button><span>15초</span><button class="tbtn minus" data-t="-15">－</button></div>
+      </div>
+      <div class="timer-ctrl">
+        <button class="btn small" id="timerStart">▶ 시작</button>
+        <button class="btn ghost small" id="timerReset">↺ 초기화</button>
+        <button class="btn ghost small" id="timerClose">닫기 ✕</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. 여행 -->
+<section class="screen" id="journey">
+  <div class="scene-host" id="journeyScene"></div>
+  <div class="hud">
+    <div class="hud-name" id="hudName"></div>
+    <div class="route" id="route"></div>
+  </div>
+  <div class="caption" id="caption">
+    <div class="cap-step" id="capStep"></div>
+    <h3 class="cap-title" id="capTitle"></h3>
+    <p class="cap-text" id="capText"></p>
+    <div class="cap-path hidden" id="capPath"></div>
+  </div>
+  <div class="corner br"><button class="btn" id="btnNext">다음 행선지는? ▶</button></div>
+
+  <div class="modal hidden" id="choice">
+    <div class="modal-card">
+      <h3 class="choice-q" id="choiceQ">🧭 다음 행선지는 어디일까요?</h3>
+      <div class="options" id="options"></div>
+      <div class="result hidden" id="result">
+        <div class="result-title" id="resultTitle"></div>
+        <p class="result-why" id="resultWhy"></p>
+        <button class="btn" id="btnGo">이동하기 ▶</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. 결말 -->
+<section class="screen" id="ending">
+  <div class="scene-host" id="endScene"></div>
+  <div class="ending-panel">
+    <h2 class="ending-main">결국 이 모든 건<br><em>다시 우리에게로</em> 돌아와요</h2>
+    <div class="ending-cols">
+      <div class="ecol g"><b>♻️ 규칙에 맞게 버리면</b><span>새 옷 · 전기와 난방 · 새 스마트폰으로</span></div>
+      <div class="ecol r"><b>🌊 함부로 버리면</b><span>미세플라스틱이 되어 우리 식탁으로</span></div>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

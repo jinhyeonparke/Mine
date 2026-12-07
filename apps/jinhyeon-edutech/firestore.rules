@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner() {
+      return request.auth != null
+        && request.auth.token.email == "jxxngus@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+    function str(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // 앱 목록: 누구나 보기, 관리자만 추가·수정·삭제
+    match /apps/{appId} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    // 조회수: 누구나 보기, 1씩만 올릴 수 있음(줄이거나 크게 바꾸기 불가), 등록된 앱에만
+    match /views/{appId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(["count"])
+        && request.resource.data.count == 1
+        && exists(/databases/$(database)/documents/apps/$(appId));
+      allow update: if request.resource.data.keys().hasOnly(["count"])
+        && request.resource.data.count == resource.data.count + 1;
+      allow delete: if isOwner();
+    }
+
+    // 공지 팝업: 누구나 보기, 관리자만 수정
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isOwner()
+        && request.resource.data.keys().hasOnly(["enabled", "content", "updatedAt"])
+        && request.resource.data.enabled is bool
+        && str(request.resource.data.content, 0, 1000);
+    }
+
+    // 후기·문의(공개 내용): 누구나 보기·작성, 수정 불가, 관리자만 삭제
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(["type", "name", "org", "content", "createdAt"])
+        && request.resource.data.type in ["review", "inquiry"]
+        && str(request.resource.data.name, 1, 30)
+        && str(request.resource.data.org, 1, 40)
+        && str(request.resource.data.content, 1, 1000)
+        && request.resource.data.createdAt == request.time;
+      allow delete: if isOwner();
+    }
+
+    // 작성자 이메일: 작성만 가능, 읽기·삭제는 관리자만
+    match /postContacts/{postId} {
+      allow create: if request.resource.data.keys().hasOnly(["email", "createdAt"])
+        && str(request.resource.data.email, 5, 100)
+        && request.resource.data.email.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isOwner();
+    }
+  }
+}
